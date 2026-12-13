@@ -1,0 +1,65 @@
+/*--------------------------------------------------------------
+  6. Buttons
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 34px;
+  border-radius: 10px;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+
+  &__text {
+    color: inherit;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  &__icon {
+    display: block;
+    width: auto;
+    height: auto;
+    flex-shrink: 0;
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background-color: var(--dark-bg-color);
+    color: var(--white-color);
+
+    .primary-btn__icon {
+      transform: rotate(180deg) translateX(-4px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  @include respond(md) {
+    padding: 15px 24px;
+    font-size: 14px;
+  }
+
+  @include respond(sm) {
+    padding: 13px 20px;
+    font-size: 14px;
+  }
+}
+

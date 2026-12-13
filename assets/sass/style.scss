@@ -1,0 +1,45 @@
+/* 
+|......................................................................
+| Template Name: Akest
+| Author: Thememarch
+| Version: 1.0.0
+|--------------------------------------------------------------------------
+| TABLE OF CONTENTS:
+|--------------------------------------------------------------------------
+| 1. Basic Color Variable
+| 2. Typography
+| 3. General
+| 4. Spacing
+| 5. Preloader Content
+| 6. Buttons
+| 7. Pagination
+| 8. Section Heading
+| 9. Map
+| 10. Scrollup
+| 11. Video Modal
+| 12. Common Banner Component
+| 13. Sidebar
+| 14. Header
+
+
+|......................................................................
+*/
+
+// @use "abstracts" as *;
+
+@use "base/typography"; 
+@use "base/general"; 
+@use "base/spacing"; 
+
+@use "components/preloader-content"; 
+@use "components/buttons";
+@use "components/section-heading"; 
+@use "components/map"; 
+@use "components/scrollup"; 
+@use "components/video-modal"; 
+@use "components/common-banner"; 
+@use "components/sidebar"; 
+@use "components/header"; 
+@use "layout/hero"; 
+
+
