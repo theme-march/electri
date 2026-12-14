@@ -123,6 +123,7 @@
     syncMaxScroll();
     serviceItemStagger();
     pricingHomeToggle();
+    faqHomeAccordion();
     if (window.ResizeObserver && $body.length) {
       new ResizeObserver(syncMaxScroll).observe($body[0]);
     }
@@ -2449,6 +2450,87 @@
             $el.text(nextVal);
           }
         });
+    });
+  }
+
+  function faqHomeAccordion() {
+    var $faqSection = $(".faq-home");
+    if ($faqSection.length === 0) {
+      return;
+    }
+
+    $document.on("click", ".faq-home__tab", function () {
+      var $tab = $(this);
+      var targetId = $tab.attr("aria-controls");
+      var $section = $tab.closest(".faq-home");
+      var $tabs = $section.find(".faq-home__tab");
+      var $panels = $section.find(".faq-home__panel");
+      var $targetPanel = $section.find("#" + targetId);
+
+      $tabs.removeClass("is-active").attr("aria-selected", "false");
+      $tab.addClass("is-active").attr("aria-selected", "true");
+
+      $panels.removeClass("is-active").attr("hidden", true);
+      $targetPanel.addClass("is-active").removeAttr("hidden");
+    });
+
+    $document.on("keydown", ".faq-home__tab", function (e) {
+      var $tabs = $(this).closest(".faq-home__menu").find(".faq-home__tab");
+      var index = $tabs.index(this);
+      var nextIndex = index;
+
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        nextIndex = (index + 1) % $tabs.length;
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        nextIndex = (index - 1 + $tabs.length) % $tabs.length;
+      } else {
+        return;
+      }
+
+      $tabs.eq(nextIndex).trigger("focus").trigger("click");
+    });
+
+    $document.on("click", ".faq-home__trigger", function () {
+      var $trigger = $(this);
+      var $item = $trigger.closest(".faq-home__item");
+      var $panel = $item.closest(".faq-home__panel");
+      var $answer = $item.find(".faq-home__answer-wrap");
+      var isOpen = $item.hasClass("is-open");
+
+      $panel.find(".faq-home__item").not($item).each(function () {
+        var $other = $(this);
+        $other.removeClass("is-open");
+        $other.find(".faq-home__trigger").attr("aria-expanded", "false");
+        $other
+          .find(".faq-home__answer-wrap")
+          .removeClass("is-open")
+          .stop(true, true)
+          .slideUp(240, function () {
+            $(this).attr("hidden", true);
+          });
+      });
+
+      if (isOpen === true) {
+        $item.removeClass("is-open");
+        $trigger.attr("aria-expanded", "false");
+        $answer
+          .removeClass("is-open")
+          .stop(true, true)
+          .slideUp(240, function () {
+            $(this).attr("hidden", true);
+          });
+      } else {
+        $item.addClass("is-open");
+        $trigger.attr("aria-expanded", "true");
+        $answer
+          .removeAttr("hidden")
+          .addClass("is-open")
+          .stop(true, true)
+          .hide()
+          .slideDown(240);
+      }
     });
   }
 })(jQuery);

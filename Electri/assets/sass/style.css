@@ -3206,4 +3206,190 @@ kbd {
   line-height: 26px;
   color: var(--body-color);
   margin: 0;
+}
+
+/*--------------------------------------------------------------
+  17. FAQ Home
+----------------------------------------------------------------*/
+.faq-home {
+  background-color: var(--body-bg-color);
+}
+.faq-home__header {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 870px);
+  justify-content: space-between;
+  align-items: start;
+  -moz-column-gap: 40px;
+       column-gap: 40px;
+  margin-bottom: 40px;
+}
+@media (max-width: 992px) {
+  .faq-home__header {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .faq-home__header {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 15px;
+    margin-bottom: 30px;
+  }
+}
+.faq-home__header .section-heading__eyebrow {
+  margin-bottom: 0;
+}
+.faq-home__body {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 870px);
+  justify-content: space-between;
+  align-items: start;
+  -moz-column-gap: 40px;
+       column-gap: 40px;
+}
+@media (max-width: 992px) {
+  .faq-home__body {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .faq-home__body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+}
+.faq-home__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+@media (max-width: 768px) {
+  .faq-home__menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+}
+.faq-home__tab {
+  width: 100%;
+  padding: 0 0 5px;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  background-color: transparent;
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-transform: capitalize;
+  text-align: left;
+  color: var(--title-color);
+  opacity: 0.4;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+@media (max-width: 768px) {
+  .faq-home__tab {
+    width: auto;
+    padding: 0 4px 6px;
+  }
+}
+.faq-home__tab:hover, .faq-home__tab:focus-visible {
+  opacity: 0.8;
+}
+.faq-home__tab:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+}
+.faq-home__tab.is-active {
+  opacity: 1;
+  border-bottom-color: var(--title-color);
+}
+.faq-home__panel {
+  display: none;
+}
+.faq-home__panel.is-active {
+  display: block;
+}
+.faq-home__item {
+  border-bottom: 1px solid var(--border-color);
+  padding: 23px 0;
+}
+.faq-home__item:first-child {
+  padding-top: 0;
+}
+.faq-home__question-wrap {
+  margin: 0;
+}
+.faq-home__trigger {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.faq-home__trigger:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+}
+.faq-home__question {
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  text-transform: capitalize;
+  color: var(--title-color);
+  transition: all 0.3s ease;
+}
+@media (max-width: 576px) {
+  .faq-home__question {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+.faq-home__trigger:hover .faq-home__question {
+  color: var(--primary-color);
+}
+.faq-home__icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.faq-home__icon-plus {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.faq-home__icon-minus {
+  display: none;
+  width: 16px;
+  height: 3px;
+}
+.faq-home__item.is-open .faq-home__icon-plus {
+  display: none;
+}
+.faq-home__item.is-open .faq-home__icon-minus {
+  display: block;
+}
+.faq-home__answer-wrap {
+  display: none;
+  padding-top: 10px;
+  max-width: 715px;
+}
+.faq-home__answer-wrap.is-open {
+  display: block;
+}
+.faq-home__answer {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
 }/*# sourceMappingURL=style.css.map */
