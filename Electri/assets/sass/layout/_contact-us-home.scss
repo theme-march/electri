@@ -1,0 +1,215 @@
+/*--------------------------------------------------------------
+  Contact Us Home Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.contact-us-home {
+  background-color: var(--body-bg-color);
+
+  &__wrapper {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    min-height: 686px;
+
+    @include respond(lg) {
+      flex-direction: column;
+      min-height: auto;
+    }
+  }
+
+  &__media {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    max-width: 100%;
+    max-height: 100%;
+    width: 435px;
+    height: 600px;
+    z-index: 2;
+
+    @include respond(xl) {
+      width: 360px;
+      height: 496px;
+    }
+
+    @include respond(lg) {
+      position: relative;
+      width: 100%;
+      max-width: 435px;
+      height: auto;
+      aspect-ratio: 435 / 599;
+      margin: 0 auto 30px;
+    }
+  }
+
+  &__accent {
+    position: absolute;
+    left: 20px;
+    top: 33px;
+    width: 221px;
+    height: 176px;
+    border-top-left-radius: 5px;
+    background-color: var(--primary-color);
+    z-index: 1;
+
+    @include respond(xl) {
+      width: 180px;
+      height: 145px;
+      top: 28px;
+      left: 16px;
+    }
+  }
+
+  &__img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__card {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    width: 960px;
+    background-color: var(--primary-color);
+    border-radius: 10px 10px 0 0;
+    padding: 80px 60px 80px 160px;
+
+    @include respond(xl) {
+      width: calc(100% - 260px);
+      padding: 64px 40px 64px 130px;
+    }
+
+    @include respond(lg) {
+      width: 100%;
+      padding: 56px 40px;
+    }
+
+    @include respond(md) {
+      padding: 40px 24px;
+    }
+  }
+
+  &__desc {
+    margin-top: 10px;
+    margin-bottom: 27px;
+    font-family: var(--body-font-family);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+
+    @include respond(md) {
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 22px;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+
+    @include respond(md) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__field {
+    position: relative;
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__input,
+  &__select,
+  &__textarea {
+    width: 100%;
+    background-color: var(--white-color);
+    border: 0;
+    border-radius: 3px;
+    padding: 17px 24px;
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+    @include transition;
+
+    &::placeholder {
+      color: var(--body-color);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--title-color);
+      outline-offset: 2px;
+    }
+  }
+
+  &__input,
+  &__select {
+    height: 60px;
+  }
+
+  &__select {
+    appearance: none;
+    padding-right: 48px;
+    cursor: pointer;
+  }
+
+  &__select-icon {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    color: var(--body-color);
+    pointer-events: none;
+  }
+
+  &__textarea {
+    height: 133px;
+    resize: vertical;
+  }
+
+  &__submit {
+    width: 100%;
+    height: 60px;
+    border: 0;
+    border-radius: 3px;
+    background-color: var(--title-color);
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-transform: uppercase;
+    color: var(--white-color);
+    cursor: pointer;
+    @include transition;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--dark-bg-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--white-color);
+      outline-offset: 2px;
+    }
+  }
+}
