@@ -99,6 +99,7 @@
   function initScripts() {
     navSidebar();
     headerSearchModal();
+    serviceHomeSlider();
     initActiveNav();
     stickyHeader();
     modalVideo();
@@ -121,6 +122,7 @@
     navRollingText();
     syncMaxScroll();
     serviceItemStagger();
+    pricingHomeToggle();
     if (window.ResizeObserver && $body.length) {
       new ResizeObserver(syncMaxScroll).observe($body[0]);
     }
@@ -2331,6 +2333,122 @@
       } else if (e.key === "Tab") {
         trapDialogTab($modal.find(".header-search-modal__dialog"), e);
       }
+    });
+  }
+
+  /*--------------------------------------------------------------
+  22. Service Home Interactive Grid & Progress Bar
+  --------------------------------------------------------------*/
+  function serviceHomeSlider() {
+    var $section = $(".service-home");
+    if (!$section.length) return;
+
+    var $grid = $section.find(".service-home__grid");
+    var $cards = $section.find(".service-home__card");
+    var $progress = $section.find(".service-home__progress");
+    var $bar = $section.find(".service-home__progress-bar");
+    var total = $cards.length;
+    if (!total || !$progress.length || !$bar.length) return;
+
+    var maxTravel = 62.4;
+    var scrollPending = false;
+
+    function setActiveCard(index) {
+      var clamped = Math.max(0, Math.min(total - 1, index));
+      var ratio = total > 1 ? clamped / (total - 1) : 0;
+      $cards
+        .removeClass("service-home__card--active")
+        .eq(clamped)
+        .addClass("service-home__card--active");
+      $progress.attr("aria-valuenow", clamped + 1);
+      $bar.css("left", (ratio * maxTravel).toFixed(2) + "%");
+    }
+
+    function scrollToCard(index) {
+      var gridEl = $grid[0];
+      if (!gridEl) return;
+      var maxScroll = gridEl.scrollWidth - gridEl.clientWidth;
+      if (maxScroll <= 2) return;
+      var ratio = total > 1 ? index / (total - 1) : 0;
+      $grid.stop(true).animate(
+        { scrollLeft: Math.round(ratio * maxScroll) },
+        reduceMotion ? 0 : 350,
+      );
+    }
+
+    $document.on("mouseenter focusin", ".service-home__card", function () {
+      setActiveCard($(this).index());
+    });
+
+    $document.on("click", ".service-home__progress", function (e) {
+      var rect = this.getBoundingClientRect();
+      if (!rect.width) return;
+      var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      var index = Math.round(ratio * (total - 1));
+      setActiveCard(index);
+      scrollToCard(index);
+    });
+
+    $document.on("keydown", ".service-home__progress", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var current = $cards.filter(".service-home__card--active").index();
+      var next =
+        e.key === "ArrowRight"
+          ? Math.min(total - 1, current + 1)
+          : Math.max(0, current - 1);
+      setActiveCard(next);
+      scrollToCard(next);
+    });
+
+    $grid.on("scroll", function () {
+      if (scrollPending) return;
+      scrollPending = true;
+      requestAnimationFrame(function () {
+        var gridEl = $grid[0];
+        var maxScroll = gridEl.scrollWidth - gridEl.clientWidth;
+        if (maxScroll > 2) {
+          var ratio = Math.max(0, Math.min(1, gridEl.scrollLeft / maxScroll));
+          var index = Math.round(ratio * (total - 1));
+          $cards
+            .removeClass("service-home__card--active")
+            .eq(index)
+            .addClass("service-home__card--active");
+          $progress.attr("aria-valuenow", index + 1);
+          $bar.css("left", (ratio * maxTravel).toFixed(2) + "%");
+        }
+        scrollPending = false;
+      });
+    });
+  }
+
+  /*--------------------------------------------------------------
+    Pricing Home Billing Toggle
+  --------------------------------------------------------------*/
+  function pricingHomeToggle() {
+    var $section = $(".pricing-home");
+    if (!$section.length) return;
+
+    $document.on("click", ".pricing-home__toggle-btn", function () {
+      var $btn = $(this);
+      var billing = $btn.data("billing");
+      if (billing !== "monthly" && billing !== "yearly") return;
+
+      $section
+        .find(".pricing-home__toggle-btn")
+        .removeClass("is-active")
+        .attr("aria-pressed", "false");
+      $btn.addClass("is-active").attr("aria-pressed", "true");
+
+      $section
+        .find(".pricing-home__price-amount, .pricing-home__price-period")
+        .each(function () {
+          var $el = $(this);
+          var nextVal = $el.data(billing);
+          if (typeof nextVal === "string") {
+            $el.text(nextVal);
+          }
+        });
     });
   }
 })(jQuery);

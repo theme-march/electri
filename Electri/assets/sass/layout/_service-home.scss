@@ -1,0 +1,256 @@
+/*--------------------------------------------------------------
+  17. Service Home Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.service-home {
+  background-color: var(--title-color);
+  overflow: hidden;
+
+  &__container {
+    max-width: 1780px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    @include respond(md) {
+      padding: 0 15px;
+    }
+  }
+
+  &__header {
+    margin-bottom: 50px;
+
+    @include respond(md) {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__display-title {
+    font-size: 150px;
+    font-weight: 700;
+    line-height: 130px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    background: linear-gradient(
+      180deg,
+      var(--white-color) 0%,
+      color-mix(in srgb, var(--body-color), transparent 90%) 85%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    @include respond(xxl) {
+      font-size: 120px;
+    }
+
+    @include respond(xl) {
+      font-size: 96px;
+    }
+
+    @include respond(lg) {
+      font-size: 72px;
+    }
+
+    @include respond(md) {
+      font-size: 52px;
+    }
+
+    @include respond(sm) {
+      font-size: 38px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+
+    @include respond(xl) {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    @include respond(xl) {
+      flex: 0 0 360px;
+      scroll-snap-align: start;
+    }
+
+    @include respond(sm) {
+      flex: 0 0 310px;
+    }
+
+    &:hover,
+    &--active {
+      .service-home__card-img {
+        transform: scale(1.04);
+      }
+
+      .service-home__card-icon-wrap {
+        background-color: var(--primary-color);
+      }
+
+      .service-home__card-icon {
+        filter: brightness(0) invert(1);
+      }
+
+      .read-more-btn {
+        color: var(--primary-color);
+      }
+
+      .read-more-btn__dot {
+        background-color: var(--primary-color);
+      }
+
+      .read-more-btn__ring {
+        transform: rotate(45deg);
+      }
+
+      .read-more-btn__arrow {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  &__card-media {
+    width: 100%;
+    height: 450px;
+    max-height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+
+    @include respond(xxl) {
+      height: 390px;
+    }
+
+    @include respond(sm) {
+      height: 330px;
+    }
+  }
+
+  &__card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  &__card-body {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 40px);
+    margin-left: auto;
+    margin-top: -156px;
+    padding: 35px;
+    background-color: var(--white-color);
+    border-top: 2px solid var(--primary-color);
+    border-radius: 10px 0 10px 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    @include respond(xxl) {
+      padding: 32px 26px;
+      width: calc(100% - 28px);
+      margin-top: -130px;
+    }
+
+    @include respond(sm) {
+      padding: 28px 22px;
+      width: calc(100% - 20px);
+      margin-top: -110px;
+    }
+  }
+
+  &__card-icon-wrap {
+    @include flex-center;
+    position: absolute;
+    top: -48px;
+    right: 30px;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background-color: var(--white-color);
+    border: 2px solid var(--primary-color);
+    transition: background-color 0.3s ease;
+
+    @include respond(sm) {
+      width: 72px;
+      height: 72px;
+      top: -40px;
+      right: 20px;
+    }
+  }
+
+  &__card-icon {
+    display: block;
+    transition: filter 0.3s ease;
+  }
+
+  &__card-title {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    text-transform: capitalize;
+    color: var(--title-color);
+    margin-bottom: 15px;
+
+    @include respond(sm) {
+      font-size: 21px;
+      line-height: 28px;
+    }
+  }
+
+  &__card-desc {
+    color: var(--body-color);
+    margin-bottom: 30px;
+    flex: 1;
+
+    @include respond(sm) {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__progress {
+    max-width: 1380px;
+    width: 100%;
+    height: 8px;
+    margin: 76px auto 0;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--white-color), transparent 70%);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+
+    @include respond(lg) {
+      margin-top: 50px;
+    }
+  }
+
+  &__progress-bar {
+    position: absolute;
+    top: 0;
+    left: 20.8%;
+    width: 37.6%;
+    height: 100%;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

@@ -1,0 +1,203 @@
+/*--------------------------------------------------------------
+  14. Professional & Clean Home
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.professional-clean-home {
+  position: relative;
+  overflow: hidden;
+  min-height: 900px;
+  background-color: var(--dark-bg-color);
+  display: flex;
+  align-items: stretch;
+
+  @include respond(xl) {
+    min-height: 760px;
+  }
+
+  @include respond(lg) {
+    min-height: auto;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+    padding: 120px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 104px;
+    row-gap: 48px;
+
+    @include respond(xl) {
+      padding: 96px 32px;
+      column-gap: 64px;
+    }
+
+    @include respond(lg) {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 80px 24px;
+    }
+
+    @include respond(sm) {
+      padding: 64px 16px;
+    }
+  }
+
+  &__left {
+    display: flex;
+    align-items: flex-end;
+
+    @include respond(lg) {
+      order: 2;
+      align-items: flex-start;
+    }
+  }
+
+  &__card {
+    width: 100%;
+    max-width: 402px;
+    min-height: 171px;
+    padding: 38px 36px 36px 40px;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--smoke-glass-color), transparent 80%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    @include respond(sm) {
+      padding: 28px 24px;
+      min-height: auto;
+    }
+  }
+
+  &__card-title {
+    font-family: var(--heading-font-family);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 36px;
+    text-transform: capitalize;
+    color: var(--white-color);
+    margin-bottom: 16px;
+
+    @include respond(sm) {
+      font-size: 24px;
+      line-height: 30px;
+      margin-bottom: 12px;
+    }
+  }
+
+  &__card-text {
+    font-family: var(--body-font-family);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+    max-width: 348px;
+
+    @include respond(sm) {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 64px;
+
+    @include respond(lg) {
+      order: 1;
+      gap: 40px;
+    }
+  }
+
+  &__heading {
+    max-width: 626px;
+
+    .section-heading__title {
+      font-size: 66px;
+      font-weight: 500;
+      line-height: 74px;
+
+      @include respond(xl) {
+        font-size: 54px;
+        line-height: 62px;
+      }
+
+      @include respond(md) {
+        font-size: 42px;
+        line-height: 50px;
+      }
+
+      @include respond(sm) {
+        font-size: 34px;
+        line-height: 42px;
+      }
+    }
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    margin-bottom: 18px;
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    line-height: 24px;
+    text-transform: capitalize;
+    color: var(--white-color);
+  }
+
+  &__tag-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--white-color);
+    flex-shrink: 0;
+  }
+
+  &__desc {
+    font-family: var(--heading-font-family);
+    font-size: 22px;
+    line-height: 26px;
+    text-transform: capitalize;
+    color: var(--white-color);
+    max-width: 425px;
+    margin-bottom: 34px;
+
+    @include respond(sm) {
+      font-size: 18px;
+      line-height: 24px;
+      margin-bottom: 24px;
+    }
+  }
+}

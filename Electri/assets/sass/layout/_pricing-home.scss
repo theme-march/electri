@@ -1,0 +1,263 @@
+/*--------------------------------------------------------------
+  15. Pricing Home
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.pricing-home {
+  background-color: var(--smoke-bg-color);
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 50px;
+
+    @include respond(md) {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 30px;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    height: 55px;
+    border-radius: 30px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--smoke-bg-color);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &__toggle-btn {
+    height: 100%;
+    padding: 0 28px;
+    border: none;
+    border-radius: 30px;
+    background-color: transparent;
+    color: var(--title-color);
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+
+    &.is-active {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: -2px;
+    }
+
+    @include respond(sm) {
+      padding: 0 22px;
+      font-size: 14px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond(md) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0 40px 40px;
+    border-radius: 10px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--smoke-bg-color);
+
+    @include respond(sm) {
+      padding: 32px 0 32px 24px;
+    }
+
+    &--featured {
+      background-color: var(--primary-color);
+
+      .pricing-home__card-title,
+      .pricing-home__card-desc,
+      .pricing-home__feature {
+        color: var(--white-color);
+      }
+
+      .pricing-home__price-box {
+        background-color: var(--white-color);
+      }
+
+      .pricing-home__price-amount,
+      .pricing-home__price-period {
+        color: var(--primary-color);
+      }
+
+      .pricing-home__feature-icon {
+        filter: brightness(0) invert(1);
+      }
+
+      .pricing-home__btn {
+        background-color: var(--white-color);
+        color: var(--primary-color);
+
+        &:hover {
+          background-color: var(--title-color);
+          color: var(--white-color);
+        }
+      }
+    }
+  }
+
+  &__card-head {
+    padding-right: 40px;
+
+    @include respond(sm) {
+      padding-right: 24px;
+    }
+  }
+
+  &__card-title {
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    text-transform: capitalize;
+    color: var(--title-color);
+    margin-bottom: 5px;
+  }
+
+  &__card-desc {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+    max-width: 339px;
+  }
+
+  &__price-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0 30px;
+    padding: 15px 20px 15px 25px;
+    border-radius: 50px 0 0 50px;
+    background-color: var(--primary-color);
+    
+    @include respond(sm) {
+      margin: 22px 0 32px;
+      padding: 10px 20px 10px 25px;
+    }
+  }
+
+  &__price-amount {
+    font-family: var(--heading-font-family);
+    font-size: 45px;
+    font-weight: 600;
+    line-height: 46px;
+    color: var(--white-color);
+
+    @include respond(sm) {
+      font-size: 36px;
+      line-height: 40px;
+    }
+  }
+
+  &__price-period {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 40px;
+    margin-bottom: 35px;
+
+    @include respond(sm) {
+      padding-right: 24px;
+      margin-bottom: 28px;
+    }
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+
+    &--disabled {
+      opacity: 0.5;
+    }
+  }
+
+  &__feature-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  &__card-footer {
+    margin-top: auto;
+    padding-right: 40px;
+
+    @include respond(sm) {
+      padding-right: 24px;
+    }
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 35px;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-transform: uppercase;
+    text-align: center;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+
+    &:hover {
+      background-color: var(--dark-bg-color);
+      color: var(--white-color);
+    }
+
+    @include respond(sm) {
+      padding: 18px 24px;
+      font-size: 14px;
+    }
+  }
+}

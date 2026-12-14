@@ -4,7 +4,6 @@
 @use "../abstracts" as *;
 
 .about-home {
-
   &__top {
     display: flex;
     align-items: stretch;
@@ -256,6 +255,12 @@
     max-height: 37px;
     width: auto;
     flex-shrink: 0;
+    transition: filter 0.3s ease;
+
+    &:hover {
+      filter: brightness(0) saturate(100%) invert(33%) sepia(85%)
+        saturate(1200%) hue-rotate(5deg) brightness(95%) contrast(95%);
+    }
   }
 }
 
