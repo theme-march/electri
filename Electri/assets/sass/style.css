@@ -3071,4 +3071,139 @@ kbd {
     padding: 18px 24px;
     font-size: 14px;
   }
+}
+
+/*--------------------------------------------------------------
+  16. Team Home
+----------------------------------------------------------------*/
+.team-home {
+  background-color: var(--body-bg-color);
+}
+.team-home__inner {
+  max-width: 1845px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.team-home__header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+@media (max-width: 768px) {
+  .team-home__header {
+    margin-bottom: 30px;
+  }
+}
+.team-home__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 30px;
+  align-items: center;
+}
+@media (max-width: 1200px) {
+  .team-home__grid {
+    gap: 20px;
+  }
+}
+@media (max-width: 992px) {
+  .team-home__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (max-width: 768px) {
+  .team-home__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 576px) {
+  .team-home__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.team-home__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.team-home__card:hover .team-home__img {
+  transform: scale(1.04);
+}
+.team-home__card:hover .team-home__name {
+  color: var(--primary-color);
+}
+.team-home__link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+.team-home__link:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+.team-home__media {
+  width: 100%;
+  max-height: 100%;
+  height: 345px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+@media (max-width: 1200px) {
+  .team-home__media {
+    height: 300px;
+  }
+}
+@media (max-width: 992px) {
+  .team-home__media {
+    height: 360px;
+  }
+}
+.team-home__card--tall .team-home__media {
+  max-height: 100%;
+  height: 460px;
+}
+@media (max-width: 1200px) {
+  .team-home__card--tall .team-home__media {
+    height: 400px;
+  }
+}
+@media (max-width: 992px) {
+  .team-home__card--tall .team-home__media {
+    height: 360px;
+  }
+}
+.team-home__img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: top center;
+     object-position: top center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.team-home__info {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.team-home__name {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: capitalize;
+  color: var(--title-color);
+  transition: color 0.3s ease;
+}
+.team-home__role {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+  margin: 0;
 }/*# sourceMappingURL=style.css.map */
