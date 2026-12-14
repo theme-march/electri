@@ -40,6 +40,9 @@
 @use "components/common-banner"; 
 @use "components/sidebar"; 
 @use "components/header"; 
-@use "layout/hero"; 
+@use "components/nav-sidebar"; 
+
+@use "layout/hero";
+@use "layout/about-home"; 
 
 
