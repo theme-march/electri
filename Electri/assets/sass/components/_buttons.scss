@@ -78,6 +78,18 @@
       }
     }
   }
+
+  &--compact {
+    padding: 13px 26px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+
+    @include respond(sm) {
+      padding: 12px 20px;
+    }
+  }
 }
 
 .read-more-btn {
