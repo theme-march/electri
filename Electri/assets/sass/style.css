@@ -3897,4 +3897,200 @@ kbd {
     opacity: 1;
     transform: translateY(0);
   }
+}
+/*--------------------------------------------------------------
+  Blog Home Section
+----------------------------------------------------------------*/
+.blog-home {
+  background-color: var(--body-bg-color);
+}
+.blog-home__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+@media (max-width: 768px) {
+  .blog-home__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+}
+.blog-home__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+@media (max-width: 992px) {
+  .blog-home__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .blog-home__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.blog-home__card {
+  display: flex;
+  flex-direction: column;
+}
+.blog-home__card:hover .blog-home__img {
+  transform: scale(1.05);
+}
+.blog-home__media {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 420/269;
+}
+.blog-home__media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.blog-home__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.blog-home__date {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 71px;
+  background-color: var(--primary-color);
+  border-radius: 5px 0 5px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.blog-home__date-day {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--white-color);
+}
+.blog-home__date-month {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--white-color);
+}
+.blog-home__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 30px;
+}
+@media (max-width: 576px) {
+  .blog-home__content {
+    padding-top: 22px;
+  }
+}
+.blog-home__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  margin-bottom: 16px;
+}
+@media (max-width: 1200px) {
+  .blog-home__meta {
+    gap: 8px 20px;
+  }
+}
+.blog-home__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+}
+@media (max-width: 576px) {
+  .blog-home__meta-item {
+    font-size: 15px;
+  }
+}
+.blog-home__meta-icon {
+  display: block;
+  flex-shrink: 0;
+}
+.blog-home__title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: capitalize;
+  margin-bottom: 20px;
+}
+@media (max-width: 1200px) {
+  .blog-home__title {
+    font-size: 21px;
+    line-height: 29px;
+  }
+}
+@media (max-width: 576px) {
+  .blog-home__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+.blog-home__title-link {
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--title-color);
+  transition: all 0.3s ease;
+}
+.blog-home__title-link:hover {
+  color: var(--primary-color);
+}
+.blog-home__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px dashed var(--border-color);
+}
+.blog-home__share-wrap {
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding-left: 14px;
+  border-left: 1px dashed var(--border-color);
+  flex-shrink: 0;
+}
+.blog-home__share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.blog-home__share-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.8;
+}
+.blog-home__share-icon {
+  display: block;
+  flex-shrink: 0;
 }/*# sourceMappingURL=style.css.map */
