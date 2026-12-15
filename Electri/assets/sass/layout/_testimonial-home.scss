@@ -1,0 +1,307 @@
+/*--------------------------------------------------------------
+  Testimonial Home Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.testimonial-home {
+  position: relative;
+  overflow: hidden;
+  padding: 118px 0 112px;
+  background-color: var(--smoke-bg-color);
+
+  @include respond(lg) {
+    padding: 96px 0;
+  }
+
+  @include respond(md) {
+    padding: 72px 0;
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &__sr-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &__layout {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+
+    @include respond(md) {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+  }
+
+  &__side {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-shrink: 0;
+
+    @include respond(lg) {
+      gap: 28px;
+    }
+
+    @include respond(md) {
+      order: 2;
+      gap: 16px;
+    }
+  }
+
+  &__nav {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--title-color);
+    cursor: pointer;
+    @include transition;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--primary-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 4px;
+    }
+  }
+
+  &__divider {
+    display: block;
+    width: 1px;
+    height: 208px;
+    background-color: var(--border-color);
+
+    @include respond(md) {
+      display: none;
+    }
+  }
+
+  &__center {
+    position: relative;
+    flex: 1 1 auto;
+    max-width: 892px;
+    margin: 0 auto;
+    text-align: center;
+
+    @include respond(md) {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+
+  &__badge {
+    position: relative;
+    width: 152px;
+    height: 152px;
+    margin: 0 auto 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include respond(md) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: testimonialHomeSpin 20s linear infinite;
+  }
+
+  &__ring-text {
+    font-family: var(--heading-font-family);
+    font-size: 11.2px;
+    font-weight: 600;
+    letter-spacing: 0.45px;
+    fill: var(--primary-color);
+  }
+
+  &__avatar {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__quote-mark {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  &__stage {
+    position: relative;
+  }
+
+  &__watermark {
+    display: block;
+    font-family: var(--heading-font-family);
+    font-size: 150px;
+    font-weight: 700;
+    line-height: 0.8;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--black-color), transparent 95%);
+    user-select: none;
+    pointer-events: none;
+    margin-bottom: 36px;
+
+    @include respond(xl) {
+      font-size: 120px;
+    }
+
+    @include respond(lg) {
+      font-size: 88px;
+      margin-bottom: 24px;
+    }
+
+    @include respond(md) {
+      font-size: 56px;
+      margin-bottom: 18px;
+    }
+
+    @include respond(sm) {
+      font-size: 42px;
+    }
+  }
+
+  &__slides {
+    position: relative;
+  }
+
+  &__slide {
+    display: none;
+
+    &.is-active {
+      display: block;
+      animation: testimonialHomeFade 0.4s ease;
+    }
+  }
+
+  &__quote {
+    margin: 0 auto 56px;
+    max-width: 892px;
+    font-family: var(--heading-font-family);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 26px;
+    text-transform: capitalize;
+    color: var(--body-color);
+
+    @include respond(md) {
+      font-size: 18px;
+      line-height: 26px;
+      margin-bottom: 36px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  &__star {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  &__author {
+    margin: 0 0 6px;
+    font-family: var(--heading-font-family);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 36px;
+    text-transform: capitalize;
+    color: var(--title-color);
+
+    @include respond(md) {
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  &__role {
+    margin: 0;
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+  }
+}
+
+@keyframes testimonialHomeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes testimonialHomeFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -3598,4 +3598,303 @@ kbd {
 .contact-us-home__submit:focus-visible {
   outline: 2px solid var(--white-color);
   outline-offset: 2px;
+}
+
+/*--------------------------------------------------------------
+  Testimonial Home Section
+----------------------------------------------------------------*/
+.testimonial-home {
+  position: relative;
+  overflow: hidden;
+  padding: 118px 0 112px;
+  background-color: var(--smoke-bg-color);
+}
+@media (max-width: 992px) {
+  .testimonial-home {
+    padding: 96px 0;
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-home {
+    padding: 72px 0;
+  }
+}
+.testimonial-home__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  pointer-events: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.testimonial-home__sr-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.testimonial-home__layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+@media (max-width: 768px) {
+  .testimonial-home__layout {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+}
+.testimonial-home__side {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex-shrink: 0;
+}
+@media (max-width: 992px) {
+  .testimonial-home__side {
+    gap: 28px;
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-home__side {
+    order: 2;
+    gap: 16px;
+  }
+}
+.testimonial-home__nav {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--title-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.testimonial-home__nav:hover, .testimonial-home__nav:focus-visible {
+  color: var(--primary-color);
+}
+.testimonial-home__nav:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 4px;
+}
+.testimonial-home__divider {
+  display: block;
+  width: 1px;
+  height: 208px;
+  background-color: var(--border-color);
+}
+@media (max-width: 768px) {
+  .testimonial-home__divider {
+    display: none;
+  }
+}
+.testimonial-home__center {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 892px;
+  margin: 0 auto;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .testimonial-home__center {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+.testimonial-home__badge {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  margin: 0 auto 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 768px) {
+  .testimonial-home__badge {
+    margin-bottom: 24px;
+  }
+}
+.testimonial-home__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: testimonialHomeSpin 20s linear infinite;
+}
+.testimonial-home__ring-text {
+  font-family: var(--heading-font-family);
+  font-size: 11.2px;
+  font-weight: 600;
+  letter-spacing: 0.45px;
+  fill: var(--primary-color);
+}
+.testimonial-home__avatar {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.testimonial-home__avatar-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.testimonial-home__quote-mark {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  pointer-events: none;
+}
+.testimonial-home__stage {
+  position: relative;
+}
+.testimonial-home__watermark {
+  display: block;
+  font-family: var(--heading-font-family);
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--black-color), transparent 95%);
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  pointer-events: none;
+  margin-bottom: 36px;
+}
+@media (max-width: 1200px) {
+  .testimonial-home__watermark {
+    font-size: 120px;
+  }
+}
+@media (max-width: 992px) {
+  .testimonial-home__watermark {
+    font-size: 88px;
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-home__watermark {
+    font-size: 56px;
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 576px) {
+  .testimonial-home__watermark {
+    font-size: 42px;
+  }
+}
+.testimonial-home__slides {
+  position: relative;
+}
+.testimonial-home__slide {
+  display: none;
+}
+.testimonial-home__slide.is-active {
+  display: block;
+  animation: testimonialHomeFade 0.4s ease;
+}
+.testimonial-home__quote {
+  margin: 0 auto 56px;
+  max-width: 892px;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  text-transform: capitalize;
+  color: var(--body-color);
+}
+@media (max-width: 768px) {
+  .testimonial-home__quote {
+    font-size: 18px;
+    line-height: 26px;
+    margin-bottom: 36px;
+  }
+}
+.testimonial-home__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.testimonial-home__rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.testimonial-home__star {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.testimonial-home__author {
+  margin: 0 0 6px;
+  font-family: var(--heading-font-family);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 36px;
+  text-transform: capitalize;
+  color: var(--title-color);
+}
+@media (max-width: 768px) {
+  .testimonial-home__author {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+.testimonial-home__role {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+}
+
+@keyframes testimonialHomeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes testimonialHomeFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }/*# sourceMappingURL=style.css.map */

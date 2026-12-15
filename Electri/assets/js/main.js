@@ -124,6 +124,7 @@
     serviceItemStagger();
     pricingHomeToggle();
     faqHomeAccordion();
+    testimonialHomeSlider();
     if (window.ResizeObserver && $body.length) {
       new ResizeObserver(syncMaxScroll).observe($body[0]);
     }
@@ -2531,6 +2532,45 @@
           .hide()
           .slideDown(240);
       }
+    });
+  }
+
+  function testimonialHomeSlider() {
+    var $section = $(".testimonial-home");
+    if ($section.length === 0) {
+      return;
+    }
+
+    function showSlide($container, nextIndex) {
+      var $slides = $container.find(".testimonial-home__slide");
+      var total = $slides.length;
+      if (total === 0) {
+        return;
+      }
+
+      var targetIndex = ((nextIndex % total) + total) % total;
+      $slides.each(function (idx) {
+        var $slide = $(this);
+        var isTarget = idx === targetIndex;
+        $slide
+          .toggleClass("is-active", isTarget)
+          .attr("aria-hidden", isTarget ? "false" : "true");
+        if (isTarget) {
+          $slide.removeAttr("hidden");
+        } else {
+          $slide.attr("hidden", true);
+        }
+      });
+    }
+
+    $document.on("click", ".testimonial-home__nav", function () {
+      var $btn = $(this);
+      var $container = $btn.closest(".testimonial-home");
+      var $slides = $container.find(".testimonial-home__slide");
+      var currentIndex = $slides.index($slides.filter(".is-active"));
+      var step = $btn.hasClass("testimonial-home__nav--next") ? 1 : -1;
+
+      showSlide($container, currentIndex + step);
     });
   }
 })(jQuery);
