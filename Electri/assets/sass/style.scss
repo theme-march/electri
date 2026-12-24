@@ -44,8 +44,15 @@
 @use "components/footer-home"; 
 
 @use "layout/hero";
+@use "layout/hero-residential";
 @use "layout/about-home"; 
+@use "layout/about-residential";
 @use "layout/service-home";
+@use "layout/service-residential";
+@use "layout/how-it-works";
+@use "layout/electrical-issue";
+@use "layout/testimonial";
+@use "layout/project-residential";
 @use "layout/choose-us-home";
 @use "layout/professional-and-clean-home";
 @use "layout/pricing-home";

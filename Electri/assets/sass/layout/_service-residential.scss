@@ -1,0 +1,222 @@
+/*--------------------------------------------------------------
+  Service Residential Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.service-residential {
+  background-color: var(--smoke-bg-color);
+  padding: 120px 0 110px;
+
+  @include respond(lg) {
+    padding: 90px 0 80px;
+  }
+
+  @include respond(md) {
+    padding: 70px 0 65px;
+  }
+
+  @include respond(sm) {
+    padding: 60px 0;
+  }
+
+  &__inner {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 48px;
+
+    @include respond(xxl) {
+      padding: 0 32px;
+    }
+
+    @include respond(lg) {
+      padding: 0 24px;
+    }
+
+    @include respond(sm) {
+      padding: 0 16px;
+    }
+  }
+
+  &__header {
+    margin-bottom: 48px;
+
+    @include respond(md) {
+      margin-bottom: 36px;
+    }
+
+    @include respond(sm) {
+      margin-bottom: 28px;
+    }
+  }
+
+  &__grid {
+    display: flex;
+    gap: 20px;
+
+    &:has(.service-residential__card:hover, .service-residential__card:focus-within) {
+      .service-residential__card--active:not(:hover):not(:focus-within) {
+        flex: 1 1 0;
+      }
+    }
+
+    @include respond(xxl) {
+      gap: 16px;
+    }
+
+    @include respond(lg) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @include respond(sm) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  &__card {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 600px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: flex 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    &--active,
+    &:hover,
+    &:focus-within {
+      flex: 1.467 1 0;
+    }
+
+    &:hover .service-residential__img,
+    &:focus-within .service-residential__img {
+      transform: scale(1.04);
+    }
+
+    @include respond(xxl) {
+      height: 520px;
+    }
+
+    @include respond(xl) {
+      height: 450px;
+    }
+
+    @include respond(lg) {
+      height: 400px;
+
+      &:last-child {
+        grid-column: 1 / -1;
+        height: 380px;
+      }
+    }
+
+    @include respond(sm) {
+      height: 380px;
+
+      &:last-child {
+        grid-column: auto;
+      }
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: -2px;
+      border-radius: 10px;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      0deg,
+      var(--title-color) 0%,
+      color-mix(in srgb, var(--gradient-color), transparent 100%) 55%
+    );
+  }
+
+  &__card-title {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    bottom: 26px;
+    max-width: 247px;
+    margin: 0;
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    text-transform: capitalize;
+    color: var(--white-color);
+
+    @include respond(xl) {
+      font-size: 20px;
+      line-height: 28px;
+      left: 20px;
+      right: 20px;
+      bottom: 22px;
+    }
+  }
+
+  &__cta {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 60px;
+    text-align: center;
+
+    @include respond(md) {
+      margin-top: 44px;
+    }
+
+    @include respond(sm) {
+      margin-top: 32px;
+    }
+  }
+
+  &__cta-text {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+    margin: 0;
+  }
+
+  &__cta-link {
+    font-family: var(--body-font-family);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    color: var(--black-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: color 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--primary-color);
+    }
+  }
+}

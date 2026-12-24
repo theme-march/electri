@@ -1,0 +1,297 @@
+/*--------------------------------------------------------------
+  Residential Electrician Hero Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.hero-residential {
+  position: relative;
+  min-height: 960px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 144px;
+  background-color: var(--dark-bg-color);
+
+  @include respond(xxl) {
+    min-height: 820px;
+  }
+
+  @include respond(xl) {
+    min-height: 740px;
+    padding-top: 130px;
+  }
+
+  @include respond(lg) {
+    min-height: auto;
+    padding-top: 130px;
+  }
+
+  @include respond(md) {
+    padding-top: 115px;
+  }
+
+  &__glow {
+    position: absolute;
+    top: 8%;
+    right: 8%;
+    width: 720px;
+    height: 720px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--primary-color), transparent 62%) 0%,
+      color-mix(in srgb, var(--primary-color), transparent 86%) 45%,
+      transparent 72%
+    );
+
+    @include respond(lg) {
+      width: 500px;
+      height: 500px;
+      top: auto;
+      bottom: 5%;
+      right: 50%;
+      transform: translateX(50%);
+    }
+  }
+
+  &__watermark {
+    position: absolute;
+    top: 148px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1680px;
+    padding: 0 20px;
+    text-align: center;
+    font-family: var(--heading-font-family);
+    font-size: 445px;
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -17.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    opacity: 0.13;
+    background: linear-gradient(
+      179deg,
+      color-mix(in srgb, var(--white-color), transparent 24%) 3%,
+      transparent 99%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    @include respond(xxxl) {
+      font-size: 360px;
+      letter-spacing: -14px;
+    }
+
+    @include respond(xxl) {
+      font-size: 290px;
+      letter-spacing: -10px;
+      top: 130px;
+    }
+
+    @include respond(xl) {
+      font-size: 230px;
+      letter-spacing: -8px;
+    }
+
+    @include respond(lg) {
+      font-size: 165px;
+      letter-spacing: -5px;
+      top: 110px;
+    }
+
+    @include respond(md) {
+      font-size: 115px;
+      letter-spacing: -3px;
+    }
+
+    @include respond(sm) {
+      font-size: 76px;
+      letter-spacing: -2px;
+      top: 100px;
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+    max-width: 1720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+
+    @include respond(md) {
+      padding: 0 15px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+
+    @include respond(lg) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 36px;
+    }
+  }
+
+  &__content {
+    max-width: 991px;
+    width: 100%;
+    padding-bottom: 105px;
+
+    @include respond(xxl) {
+      max-width: 780px;
+      padding-bottom: 85px;
+    }
+
+    @include respond(xl) {
+      max-width: 660px;
+      padding-bottom: 70px;
+    }
+
+    @include respond(lg) {
+      max-width: 100%;
+      padding-bottom: 0;
+    }
+  }
+
+  &__title {
+    color: var(--white-color);
+    font-weight: 700;
+    line-height: 85px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+
+    @include respond(xxl) {
+      font-size: 58px;
+      line-height: 70px;
+    }
+
+    @include respond(xl) {
+      font-size: 50px;
+      line-height: 62px;
+    }
+
+    @include respond(md) {
+      font-size: 40px;
+      line-height: 50px;
+      margin-bottom: 18px;
+    }
+
+    @include respond(sm) {
+      font-size: 32px;
+      line-height: 42px;
+    }
+  }
+
+  &__inline-video {
+    display: inline-block;
+    width: 118px;
+    height: 57px;
+    border-radius: 10px;
+    overflow: hidden;
+    vertical-align: middle;
+    margin-right: 14px;
+    margin-bottom: 8px;
+
+    @include respond(xxl) {
+      width: 100px;
+      height: 48px;
+    }
+
+    @include respond(md) {
+      width: 82px;
+      height: 40px;
+      border-radius: 8px;
+      margin-right: 10px;
+      margin-bottom: 6px;
+    }
+
+    @include respond(sm) {
+      width: 68px;
+      height: 34px;
+      border-radius: 6px;
+      margin-right: 8px;
+      margin-bottom: 4px;
+    }
+  }
+
+  &__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__title-highlight {
+    color: var(--primary-color);
+  }
+
+  &__desc {
+    max-width: 585px;
+    color: var(--white-color);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    margin-bottom: 40px;
+
+    @include respond(md) {
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 30px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    @include respond(sm) {
+      gap: 14px;
+    }
+  }
+
+  &__media {
+    width: 627px;
+    max-width: 42%;
+    flex-shrink: 0;
+    align-self: flex-end;
+
+    @include respond(xl) {
+      max-width: 44%;
+    }
+
+    @include respond(lg) {
+      width: 480px;
+      max-width: 100%;
+      align-self: center;
+    }
+
+    @include respond(sm) {
+      width: 100%;
+      max-width: 360px;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+}

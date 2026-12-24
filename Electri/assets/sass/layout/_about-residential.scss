@@ -1,0 +1,245 @@
+/*--------------------------------------------------------------
+  Residential Electrician About Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.about-residential {
+  padding: 120px 0;
+  background-color: var(--white-color);
+
+  @include respond(xl) {
+    padding: 100px 0;
+  }
+
+  @include respond(lg) {
+    padding: 80px 0;
+  }
+
+  @include respond(md) {
+    padding: 64px 0;
+  }
+
+  &__header {
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 60px;
+
+    @include respond(lg) {
+      padding-bottom: 30px;
+      margin-bottom: 40px;
+    }
+  }
+
+  &__header-inner {
+    max-width: 761px;
+  }
+
+  &__body {
+    display: flex;
+    align-items: flex-start;
+    gap: 65px;
+
+    @include respond(xxl) {
+      gap: 40px;
+    }
+
+    @include respond(lg) {
+      flex-direction: column;
+      gap: 36px;
+    }
+  }
+
+  &__media {
+    display: grid;
+    grid-template-columns: repeat(2, 307px);
+    gap: 30px;
+    align-items: start;
+    flex-shrink: 0;
+
+    @include respond(xxl) {
+      grid-template-columns: repeat(2, 260px);
+      gap: 24px;
+    }
+
+    @include respond(xl) {
+      grid-template-columns: repeat(2, 220px);
+      gap: 20px;
+    }
+
+    @include respond(lg) {
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @include respond(sm) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  &__img-box {
+    border-radius: 5px;
+    overflow: hidden;
+
+    &--short {
+      height: 280px;
+
+      @include respond(xl) {
+        height: 230px;
+      }
+
+      @include respond(lg) {
+        height: 280px;
+      }
+
+      @include respond(sm) {
+        height: 260px;
+      }
+    }
+
+    &--tall {
+      height: 381px;
+
+      @include respond(xl) {
+        height: 310px;
+      }
+
+      @include respond(lg) {
+        height: 360px;
+      }
+
+      @include respond(sm) {
+        height: 320px;
+      }
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    &--bottom {
+      object-position: bottom center;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__desc {
+    color: var(--body-color);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    margin-bottom: 34px;
+
+    @include respond(md) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 40px;
+
+    @include respond(md) {
+      margin-bottom: 30px;
+    }
+  }
+
+  &__list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__list-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__list-text {
+    color: var(--body-color);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 70px;
+    margin-top: 60px;
+
+    @include respond(xxl) {
+      gap: 44px;
+    }
+
+    @include respond(xl) {
+      gap: 30px;
+    }
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px 40px;
+      margin-top: 50px;
+    }
+
+    @include respond(sm) {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+  }
+
+  &__stat-number {
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 57px;
+    color: var(--title-color);
+    margin-bottom: 4px;
+
+    @include respond(xl) {
+      font-size: 42px;
+      line-height: 48px;
+    }
+
+    @include respond(sm) {
+      font-size: 36px;
+      line-height: 42px;
+    }
+  }
+
+  &__stat-label {
+    color: var(--body-color);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    margin-bottom: 24px;
+  }
+
+  &__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+  }
+
+  &__bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: color-mix(in srgb, var(--border-color), transparent 20%);
+
+    &--active {
+      background-color: var(--primary-color);
+    }
+  }
+}
