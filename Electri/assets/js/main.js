@@ -101,6 +101,7 @@
     headerSearchModal();
     serviceHomeSlider();
     serviceCommercialNav();
+    projectCommercialTabs();
     initActiveNav();
     stickyHeader();
     modalVideo();
@@ -2641,5 +2642,79 @@
         observer.observe(this);
       });
     }
+  }
+
+  function projectCommercialTabs() {
+    var $section = $(".project-commercial");
+    if ($section.length === 0) {
+      return;
+    }
+
+    function activateTab($container, $tab) {
+      var targetId = $tab.attr("aria-controls");
+      var $tabs = $container.find(".project-commercial__tab");
+      var $panels = $container.find(".project-commercial__panel");
+
+      $tabs
+        .removeClass("is-active")
+        .attr("aria-selected", "false")
+        .attr("tabindex", "-1");
+      $tab
+        .addClass("is-active")
+        .attr("aria-selected", "true")
+        .attr("tabindex", "0");
+
+      $panels.removeClass("is-active").attr("hidden", true);
+      if (targetId) {
+        $container
+          .find("#" + targetId)
+          .addClass("is-active")
+          .removeAttr("hidden");
+      }
+    }
+
+    $document.on("click", ".project-commercial__tab", function () {
+      var $tab = $(this);
+      var $container = $tab.closest(".project-commercial");
+      activateTab($container, $tab);
+    });
+
+    $document.on("keydown", ".project-commercial__tab", function (e) {
+      var key = e.key;
+      if (
+        key !== "ArrowRight" &&
+        key !== "ArrowLeft" &&
+        key !== "Home" &&
+        key !== "End"
+      ) {
+        return;
+      }
+
+      var $tab = $(this);
+      var $container = $tab.closest(".project-commercial");
+      var $tabs = $container.find(".project-commercial__tab");
+      var total = $tabs.length;
+      if (total === 0) {
+        return;
+      }
+
+      var currentIndex = $tabs.index($tab);
+      var nextIndex = currentIndex;
+
+      if (key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % total;
+      } else if (key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + total) % total;
+      } else if (key === "Home") {
+        nextIndex = 0;
+      } else if (key === "End") {
+        nextIndex = total - 1;
+      }
+
+      e.preventDefault();
+      var $nextTab = $tabs.eq(nextIndex);
+      activateTab($container, $nextTab);
+      $nextTab.trigger("focus");
+    });
   }
 })(jQuery);
