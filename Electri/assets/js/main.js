@@ -100,6 +100,7 @@
     navSidebar();
     headerSearchModal();
     serviceHomeSlider();
+    serviceCommercialNav();
     initActiveNav();
     stickyHeader();
     modalVideo();
@@ -2572,5 +2573,73 @@
 
       showSlide($container, currentIndex + step);
     });
+  }
+
+  function serviceCommercialNav() {
+    var $section = $(".service-commercial");
+    if ($section.length === 0) {
+      return;
+    }
+
+    var $links = $section.find(".service-commercial__nav-link");
+    var $cards = $section.find(".service-commercial__card");
+
+    function setActiveLink(targetId) {
+      $links.each(function () {
+        var $link = $(this);
+        var isMatch = $link.attr("href") === "#" + targetId;
+        $link.toggleClass("is-active", isMatch);
+        if (isMatch === true) {
+          $link.attr("aria-current", "true");
+        } else {
+          $link.removeAttr("aria-current");
+        }
+      });
+    }
+
+    $document.on("click", ".service-commercial__nav-link", function (e) {
+      var $link = $(this);
+      var href = $link.attr("href");
+      if (!href || href.charAt(0) !== "#") {
+        return;
+      }
+
+      var $target = $(href);
+      if ($target.length === 0) {
+        return;
+      }
+
+      e.preventDefault();
+      setActiveLink(href.slice(1));
+      $("html, body").stop(true).animate(
+        {
+          scrollTop: $target.offset().top - 110,
+        },
+        450,
+      );
+    });
+
+    if (typeof IntersectionObserver !== "undefined" && $cards.length > 0) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting === true) {
+              var id = $(entry.target).attr("id");
+              if (id) {
+                setActiveLink(id);
+              }
+            }
+          });
+        },
+        {
+          rootMargin: "-25% 0px -55% 0px",
+          threshold: 0,
+        },
+      );
+
+      $cards.each(function () {
+        observer.observe(this);
+      });
+    }
   }
 })(jQuery);

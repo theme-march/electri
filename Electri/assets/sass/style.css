@@ -4620,6 +4620,294 @@ kbd {
 }
 
 /*--------------------------------------------------------------
+  Service Commercial Section
+----------------------------------------------------------------*/
+.service-commercial {
+  background-color: var(--smoke-bg-color);
+  padding: 120px 0;
+}
+@media (max-width: 992px) {
+  .service-commercial {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .service-commercial {
+    padding: 70px 0;
+  }
+}
+.service-commercial__header {
+  display: grid;
+  grid-template-columns: minmax(0, 292px) minmax(0, 666px) auto;
+  align-items: start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+@media (max-width: 1200px) {
+  .service-commercial__header {
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto;
+  }
+}
+@media (max-width: 992px) {
+  .service-commercial__header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+}
+.service-commercial__cta {
+  align-self: start;
+  justify-self: end;
+}
+@media (max-width: 992px) {
+  .service-commercial__cta {
+    justify-self: start;
+  }
+}
+.service-commercial__body {
+  display: grid;
+  grid-template-columns: 327px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+@media (max-width: 1200px) {
+  .service-commercial__body {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 992px) {
+  .service-commercial__body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+.service-commercial__nav {
+  position: sticky;
+  top: 120px;
+  background-color: var(--white-color);
+  border-radius: 10px;
+  padding: 17px 25px;
+}
+@media (max-width: 992px) {
+  .service-commercial__nav {
+    position: static;
+    padding: 14px 20px;
+  }
+}
+.service-commercial__nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 992px) {
+  .service-commercial__nav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+}
+.service-commercial__nav-item {
+  border-bottom: 1px solid var(--border-color);
+}
+.service-commercial__nav-item:last-child {
+  border-bottom: none;
+}
+@media (max-width: 992px) {
+  .service-commercial__nav-item {
+    border-bottom: none;
+  }
+}
+.service-commercial__nav-link {
+  display: block;
+  padding: 8px 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--title-color);
+  transition: color 0.3s ease;
+}
+.service-commercial__nav-link:hover, .service-commercial__nav-link:focus-visible, .service-commercial__nav-link.is-active {
+  color: var(--primary-color);
+}
+.service-commercial__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+@media (max-width: 768px) {
+  .service-commercial__list {
+    gap: 24px;
+  }
+}
+.service-commercial__card {
+  background-color: var(--white-color);
+  border-radius: 10px;
+  min-height: 427px;
+  padding: 10px 10px 10px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: 33px;
+  align-items: stretch;
+  scroll-margin-top: 120px;
+}
+@media (max-width: 1400px) {
+  .service-commercial__card {
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 24px;
+    padding: 10px 10px 10px 32px;
+  }
+}
+@media (max-width: 1200px) {
+  .service-commercial__card {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+    padding: 10px 10px 10px 28px;
+  }
+}
+@media (max-width: 768px) {
+  .service-commercial__card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 20px;
+    gap: 24px;
+  }
+}
+.service-commercial__card:hover .service-commercial__card-img {
+  transform: scale(1.04);
+}
+.service-commercial__card-content {
+  padding: 30px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+@media (max-width: 768px) {
+  .service-commercial__card-content {
+    padding: 0;
+    gap: 20px;
+    order: 2;
+  }
+}
+.service-commercial__card-title {
+  font-family: var(--heading-font-family);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 36px;
+  text-transform: capitalize;
+  color: var(--title-color);
+  margin: 0 0 16px;
+}
+@media (max-width: 576px) {
+  .service-commercial__card-title {
+    font-size: 24px;
+    line-height: 30px;
+    margin-bottom: 12px;
+  }
+}
+.service-commercial__card-title-link {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+.service-commercial__card-title-link:hover, .service-commercial__card-title-link:focus-visible {
+  color: var(--primary-color);
+}
+.service-commercial__card-desc {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+  margin: 0;
+  max-width: 446px;
+}
+.service-commercial__price {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.service-commercial__price-label {
+  font-family: var(--heading-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--body-color);
+}
+.service-commercial__price-value {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--black-color);
+}
+.service-commercial__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: 380px;
+}
+.service-commercial__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 22px;
+  background-color: var(--smoke-bg-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--body-color);
+}
+.service-commercial__tag-link {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+.service-commercial__tag-link:hover, .service-commercial__tag-link:focus-visible {
+  color: var(--primary-color);
+}
+.service-commercial__card-media {
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 407px;
+}
+@media (max-width: 768px) {
+  .service-commercial__card-media {
+    min-height: 0;
+    aspect-ratio: 440/407;
+    order: 1;
+  }
+}
+.service-commercial__card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/*--------------------------------------------------------------
   How It Works Section
 ----------------------------------------------------------------*/
 .how-it-works {
