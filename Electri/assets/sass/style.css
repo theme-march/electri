@@ -4908,6 +4908,193 @@ kbd {
 }
 
 /*--------------------------------------------------------------
+  Award Commercial Section
+----------------------------------------------------------------*/
+.award-commercial {
+  background-color: var(--body-bg-color);
+  padding: 120px 0;
+}
+@media (max-width: 992px) {
+  .award-commercial {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .award-commercial {
+    padding: 70px 0;
+  }
+}
+.award-commercial__header {
+  margin-bottom: 48px;
+}
+@media (max-width: 992px) {
+  .award-commercial__header {
+    margin-bottom: 36px;
+  }
+}
+.award-commercial__timeline {
+  position: relative;
+}
+.award-commercial__axis {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  pointer-events: none;
+}
+@media (max-width: 992px) {
+  .award-commercial__axis {
+    display: none;
+  }
+}
+.award-commercial__axis-cap {
+  display: block;
+  flex-shrink: 0;
+}
+.award-commercial__axis-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-color);
+}
+.award-commercial__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 992px) {
+  .award-commercial__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+.award-commercial__item {
+  display: grid;
+  grid-template-rows: 1fr 40px 1fr;
+  row-gap: 40px;
+  align-items: center;
+}
+.award-commercial__item:not(:last-child) .award-commercial__slot {
+  border-right: 1px solid var(--border-color);
+}
+@media (max-width: 992px) {
+  .award-commercial__item:not(:last-child) .award-commercial__slot {
+    border-right: none;
+  }
+}
+.award-commercial__item:hover .award-commercial__badge {
+  background-color: var(--primary-color);
+}
+@media (max-width: 992px) {
+  .award-commercial__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    row-gap: 16px;
+    background-color: var(--smoke-bg-color);
+    border-radius: 10px;
+    padding: 32px 24px;
+  }
+}
+.award-commercial__slot {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 36px;
+  text-align: center;
+}
+@media (max-width: 1200px) {
+  .award-commercial__slot {
+    padding: 8px 24px;
+  }
+}
+@media (max-width: 992px) {
+  .award-commercial__slot {
+    height: auto;
+    padding: 0;
+    border-right: none;
+  }
+}
+@media (max-width: 992px) {
+  .award-commercial__slot--media {
+    order: 2;
+  }
+}
+@media (max-width: 992px) {
+  .award-commercial__slot--content {
+    order: 3;
+  }
+}
+.award-commercial__badge-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@media (max-width: 992px) {
+  .award-commercial__badge-wrap {
+    order: 1;
+  }
+}
+.award-commercial__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 40px;
+  border-radius: 5px;
+  background-color: var(--body-color);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--white-color);
+  transition: background-color 0.3s ease;
+}
+.award-commercial__badge--active {
+  background-color: var(--primary-color);
+}
+.award-commercial__laurel {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.award-commercial__year {
+  display: block;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--title-color);
+  margin-bottom: 12px;
+}
+.award-commercial__title {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: capitalize;
+  color: var(--title-color);
+  margin: 0 0 12px;
+}
+.award-commercial__desc {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+  margin: 0;
+  max-width: 344px;
+}
+
+/*--------------------------------------------------------------
   How It Works Section
 ----------------------------------------------------------------*/
 .how-it-works {

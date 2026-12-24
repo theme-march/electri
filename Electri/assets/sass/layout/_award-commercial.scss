@@ -1,0 +1,201 @@
+/*--------------------------------------------------------------
+  Award Commercial Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.award-commercial {
+  background-color: var(--body-bg-color);
+  padding: 120px 0;
+
+  @include respond(lg) {
+    padding: 90px 0;
+  }
+
+  @include respond(md) {
+    padding: 70px 0;
+  }
+
+  &__header {
+    margin-bottom: 48px;
+
+    @include respond(lg) {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__timeline {
+    position: relative;
+  }
+
+  &__axis {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+
+    @include respond(lg) {
+      display: none;
+    }
+  }
+
+  &__axis-cap {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__axis-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-color);
+  }
+
+  &__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-template-rows: 1fr 40px 1fr;
+    row-gap: 40px;
+    align-items: center;
+
+    &:not(:last-child) {
+      .award-commercial__slot {
+        border-right: 1px solid var(--border-color);
+
+        @include respond(lg) {
+          border-right: none;
+        }
+      }
+    }
+
+    &:hover {
+      .award-commercial__badge {
+        background-color: var(--primary-color);
+      }
+    }
+
+    @include respond(lg) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      row-gap: 16px;
+      background-color: var(--smoke-bg-color);
+      border-radius: 10px;
+      padding: 32px 24px;
+    }
+  }
+
+  &__slot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 36px;
+    text-align: center;
+
+    @include respond(xl) {
+      padding: 8px 24px;
+    }
+
+    @include respond(lg) {
+      height: auto;
+      padding: 0;
+      border-right: none;
+    }
+
+    &--media {
+      @include respond(lg) {
+        order: 2;
+      }
+    }
+
+    &--content {
+      @include respond(lg) {
+        order: 3;
+      }
+    }
+  }
+
+  &__badge-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    @include respond(lg) {
+      order: 1;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 40px;
+    border-radius: 5px;
+    background-color: var(--body-color);
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--white-color);
+    transition: background-color 0.3s ease;
+
+    &--active {
+      background-color: var(--primary-color);
+    }
+  }
+
+  &__laurel {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  &__year {
+    display: block;
+    font-family: var(--heading-font-family);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 26px;
+    color: var(--title-color);
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    text-transform: capitalize;
+    color: var(--title-color);
+    margin: 0 0 12px;
+  }
+
+  &__desc {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+    margin: 0;
+    max-width: 344px;
+  }
+}
