@@ -1,0 +1,356 @@
+/*--------------------------------------------------------------
+  About Commercial Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.about-commercial {
+  background-color: var(--body-bg-color);
+  padding: 120px 0;
+
+  @include respond(lg) {
+    padding: 90px 0;
+  }
+
+  @include respond(md) {
+    padding: 70px 0;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 319px) minmax(0, 961px);
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 44px;
+
+    @include respond(xl) {
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 30px;
+    }
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+  }
+
+  &__title {
+    font-family: var(--heading-font-family);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 46px;
+    text-transform: uppercase;
+    color: var(--title-color);
+    margin: 0;
+
+    @include respond(xl) {
+      font-size: 32px;
+      line-height: 42px;
+    }
+
+    @include respond(md) {
+      font-size: 26px;
+      line-height: 36px;
+    }
+
+    @include respond(sm) {
+      font-size: 22px;
+      line-height: 30px;
+    }
+  }
+
+  &__title-muted {
+    color: var(--body-color);
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 319px) minmax(0, 961px);
+    gap: 40px;
+    align-items: stretch;
+
+    @include respond(xl) {
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 30px;
+    }
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+
+    @include respond(lg) {
+      flex-direction: row;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      order: 2;
+    }
+  }
+
+  &__years {
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--body-color);
+  }
+
+  &__cta-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  &__avatar {
+    display: block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--white-color);
+    flex-shrink: 0;
+
+    &:not(:first-child) {
+      margin-left: -15px;
+    }
+  }
+
+  &__caption {
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    text-transform: capitalize;
+    color: var(--body-color);
+    max-width: 185px;
+    margin: 20px 0 24px;
+  }
+
+  &__cards {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+
+    @include respond(md) {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &:has(.about-commercial__card:not(.about-commercial__card--default):hover)
+      .about-commercial__card--default,
+    &:has(.about-commercial__card:not(.about-commercial__card--default):focus-within)
+      .about-commercial__card--default {
+      flex: 1;
+      background-color: var(--smoke-bg-color);
+
+      .about-commercial__card-label {
+        color: var(--body-color);
+      }
+
+      .about-commercial__card-media {
+        opacity: 0;
+        transform: scale(0.92);
+        pointer-events: none;
+      }
+
+      .about-commercial__card-number {
+        color: var(--title-color);
+      }
+
+      .about-commercial__card-desc {
+        max-height: 0;
+        opacity: 0;
+        margin-top: 0;
+      }
+    }
+  }
+
+  &__card {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 449px;
+    padding: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--smoke-bg-color);
+    cursor: pointer;
+    outline: none;
+    transition:
+      flex 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.4s ease;
+
+    &--default,
+    &:hover,
+    &:focus-within {
+      flex: 1.9;
+      background-color: var(--primary-color);
+
+      .about-commercial__card-label {
+        color: var(--white-color);
+      }
+
+      .about-commercial__card-media {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      .about-commercial__card-number {
+        color: var(--white-color);
+      }
+
+      .about-commercial__card-desc {
+        max-height: 90px;
+        opacity: 1;
+        margin-top: 8px;
+      }
+    }
+
+    @include respond(xl) {
+      height: 410px;
+      padding: 22px;
+    }
+
+    @include respond(md) {
+      flex: none;
+      height: auto;
+      min-height: 320px;
+
+      &--default,
+      &:hover,
+      &:focus-within {
+        flex: none;
+      }
+
+      .about-commercial__card-media {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        height: 220px;
+        margin: 16px 0;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .about-commercial__card-desc {
+        max-height: none;
+        opacity: 1;
+        margin-top: 8px;
+        color: var(--body-color);
+      }
+
+      &--default .about-commercial__card-desc,
+      &:hover .about-commercial__card-desc,
+      &:focus-within .about-commercial__card-desc {
+        color: var(--white-color);
+      }
+    }
+  }
+
+  &__card-label {
+    position: relative;
+    z-index: 2;
+    max-width: 115px;
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 21px;
+    text-transform: uppercase;
+    color: var(--body-color);
+    margin: 0;
+    transition: color 0.35s ease;
+  }
+
+  &__card-media {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 247px;
+    height: 238px;
+    border-radius: 8px;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s ease;
+
+    @include respond(xl) {
+      width: 205px;
+      height: 198px;
+    }
+
+    @include respond(sm) {
+      height: 210px;
+    }
+  }
+
+  &__card-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__card-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__card-number {
+    font-family: var(--heading-font-family);
+    font-size: 50px;
+    font-weight: 600;
+    line-height: 57px;
+    color: var(--title-color);
+    margin: 0;
+    transition: color 0.35s ease;
+
+    @include respond(xl) {
+      font-size: 42px;
+      line-height: 48px;
+    }
+  }
+
+  &__card-desc {
+    max-height: 0;
+    opacity: 0;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--body-font-family);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+    max-width: 317px;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.35s ease,
+      margin-top 0.35s ease;
+
+    @include respond(xl) {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+}

@@ -17,6 +17,35 @@
     top 0.4s ease-in-out,
     box-shadow 0.4s ease;
 
+  &--light {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    &.tm-gescout_sticky {
+      background-color: var(--white-color);
+    }
+
+    &.tm-gescout_show {
+      background-color: var(--white-color);
+      box-shadow: 0 10px 30px
+        color-mix(in srgb, var(--black-color), transparent 90%);
+    }
+
+    .site-header__nav-link {
+      color: var(--title-color);
+      font-weight: 600;
+    }
+
+    .site-header__nav-underline {
+      background-color: var(--title-color);
+    }
+
+    .tm-munu_toggle {
+      color: var(--title-color);
+    }
+  }
+
   &.tm-gescout_sticky {
     top: -150px;
     background-color: var(--dark-bg-color);
