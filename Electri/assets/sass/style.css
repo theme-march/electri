@@ -4583,6 +4583,341 @@ kbd {
 }
 
 /*--------------------------------------------------------------
+  Team Residential Section
+----------------------------------------------------------------*/
+.team-residential {
+  background-color: var(--white-color);
+  padding: 120px 0;
+}
+@media (max-width: 992px) {
+  .team-residential {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .team-residential {
+    padding: 70px 0;
+  }
+}
+.team-residential__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+@media (max-width: 992px) {
+  .team-residential__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 768px) {
+  .team-residential__header {
+    margin-bottom: 32px;
+  }
+}
+.team-residential__board {
+  position: relative;
+  border: 2px solid color-mix(in srgb, var(--border-color), transparent 55%);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  padding: 50px 28px 0;
+  overflow: hidden;
+}
+@media (max-width: 1200px) {
+  .team-residential__board {
+    padding: 40px 22px 0;
+  }
+}
+@media (max-width: 992px) {
+  .team-residential__board {
+    border-bottom: 2px solid color-mix(in srgb, var(--border-color), transparent 55%);
+    border-radius: 20px;
+    padding: 40px 24px 30px;
+  }
+}
+@media (max-width: 576px) {
+  .team-residential__board {
+    padding: 32px 16px 24px;
+  }
+}
+.team-residential__watermark {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--heading-font-family);
+  font-size: 169px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: capitalize;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  z-index: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--title-color), transparent 90%) 0%, color-mix(in srgb, var(--title-color), transparent 97%) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 1400px) {
+  .team-residential__watermark {
+    font-size: 136px;
+  }
+}
+@media (max-width: 1200px) {
+  .team-residential__watermark {
+    font-size: 110px;
+    top: 32px;
+  }
+}
+@media (max-width: 992px) {
+  .team-residential__watermark {
+    font-size: 84px;
+    top: 24px;
+  }
+}
+@media (max-width: 768px) {
+  .team-residential__watermark {
+    font-size: 56px;
+    top: 20px;
+  }
+}
+@media (max-width: 576px) {
+  .team-residential__watermark {
+    font-size: 38px;
+    top: 18px;
+  }
+}
+.team-residential__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 19px;
+  align-items: start;
+}
+.team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__media, .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__media {
+  transform: translateY(138px);
+}
+.team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__overlay,
+.team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__info, .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__overlay,
+.team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__info {
+  opacity: 0;
+}
+.team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__socials, .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__socials {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+@media (max-width: 1200px) {
+  .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__media, .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__media {
+    transform: translateY(110px);
+  }
+}
+@media (max-width: 992px) {
+  .team-residential__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__media, .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__media {
+    transform: translateY(0);
+  }
+  .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__overlay,
+  .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__info, .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__overlay,
+  .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__info {
+    opacity: 1;
+  }
+  .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):hover) .team-residential__card--active .team-residential__socials, .team-residential__grid:has(.team-residential__card:not(.team-residential__card--active):focus-within) .team-residential__card--active .team-residential__socials {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+@media (max-width: 576px) {
+  .team-residential__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+.team-residential__card {
+  position: relative;
+  min-height: 474px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.team-residential__card--active .team-residential__media, .team-residential__card:hover .team-residential__media, .team-residential__card:focus-within .team-residential__media {
+  transform: translateY(0);
+}
+.team-residential__card--active .team-residential__overlay,
+.team-residential__card--active .team-residential__info, .team-residential__card:hover .team-residential__overlay,
+.team-residential__card:hover .team-residential__info, .team-residential__card:focus-within .team-residential__overlay,
+.team-residential__card:focus-within .team-residential__info {
+  opacity: 1;
+}
+.team-residential__card--active .team-residential__socials, .team-residential__card:hover .team-residential__socials, .team-residential__card:focus-within .team-residential__socials {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.team-residential__card:hover .team-residential__img, .team-residential__card:focus-within .team-residential__img {
+  transform: scale(1.04);
+}
+@media (max-width: 1200px) {
+  .team-residential__card {
+    min-height: 410px;
+  }
+}
+@media (max-width: 992px) {
+  .team-residential__card {
+    min-height: auto;
+  }
+}
+.team-residential__media {
+  position: relative;
+  width: 100%;
+  height: 336px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--smoke-bg-color);
+  transform: translateY(138px);
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+@media (max-width: 1200px) {
+  .team-residential__media {
+    height: 300px;
+    transform: translateY(110px);
+  }
+}
+@media (max-width: 992px) {
+  .team-residential__media {
+    height: 340px;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 576px) {
+  .team-residential__media {
+    height: 320px;
+  }
+}
+.team-residential__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--white-color);
+  font-family: inherit;
+  font-size: inherit;
+}
+.team-residential__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: top center;
+     object-position: top center;
+  transition: transform 0.5s ease;
+}
+.team-residential__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--title-color) 0%, color-mix(in srgb, var(--gradient-color), transparent 100%) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+@media (max-width: 992px) {
+  .team-residential__overlay {
+    opacity: 1;
+  }
+}
+.team-residential__info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 16px 24px;
+  text-align: center;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+@media (max-width: 992px) {
+  .team-residential__info {
+    opacity: 1;
+  }
+}
+.team-residential__name {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: capitalize;
+  color: var(--white-color);
+  margin-bottom: 2px;
+}
+.team-residential__role {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+  margin-bottom: 0;
+}
+.team-residential__socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+@media (max-width: 1200px) {
+  .team-residential__socials {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 992px) {
+  .team-residential__socials {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    margin-top: 18px;
+  }
+}
+.team-residential__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  background-color: var(--smoke-bg-color);
+  color: var(--primary-color);
+  font-size: 14px;
+  line-height: 1;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.team-residential__social-link--active, .team-residential__social-link:hover, .team-residential__social-link:focus-visible {
+  background-color: var(--primary-color);
+  color: var(--smoke-bg-color);
+}
+.team-residential__social-icon {
+  font-style: normal;
+  line-height: 1;
+}
+
+/*--------------------------------------------------------------
   18. Choose Us Home Section
 ----------------------------------------------------------------*/
 .choose-us-home {
