@@ -42,6 +42,7 @@
 @use "components/header"; 
 @use "components/nav-sidebar"; 
 @use "components/footer-home"; 
+@use "components/footer-residential";
 
 @use "layout/hero";
 @use "layout/hero-residential";
@@ -54,6 +55,7 @@
 @use "layout/testimonial";
 @use "layout/project-residential";
 @use "layout/team-residential";
+@use "layout/blog-residential";
 @use "layout/choose-us-home";
 @use "layout/professional-and-clean-home";
 @use "layout/pricing-home";
