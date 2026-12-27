@@ -1,0 +1,231 @@
+/*--------------------------------------------------------------
+  Service Emergency Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.service-emergency {
+  background-color: var(--title-color);
+  padding: 120px 0;
+
+  @include respond(lg) {
+    padding: 90px 0;
+  }
+
+  @include respond(md) {
+    padding: 70px 0;
+  }
+
+  &__heading {
+    font-family: var(--heading-font-family);
+    font-size: 150px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0.75;
+    margin: 0 0 76px;
+    background: linear-gradient(
+      180deg,
+      var(--white-color) 0%,
+      color-mix(in srgb, var(--white-color), transparent 100%) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    @include respond(xl) {
+      font-size: 116px;
+    }
+
+    @include respond(lg) {
+      font-size: 88px;
+      margin-bottom: 56px;
+    }
+
+    @include respond(md) {
+      font-size: 64px;
+      margin-bottom: 40px;
+    }
+
+    @include respond(sm) {
+      font-size: 42px;
+      margin-bottom: 32px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: minmax(0, 457px) minmax(0, 742px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 40px;
+    padding: 60px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--white-color), transparent 88%);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    &--reverse {
+      grid-template-columns: minmax(0, 742px) minmax(0, 457px);
+
+      .service-emergency__content {
+        align-items: flex-end;
+        text-align: right;
+      }
+    }
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      padding: 48px 0;
+      gap: 36px;
+
+      &--reverse {
+        .service-emergency__images {
+          order: 2;
+        }
+
+        .service-emergency__content {
+          order: 1;
+          align-items: flex-start;
+          text-align: left;
+        }
+      }
+    }
+
+    @include respond(md) {
+      padding: 36px 0;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 15px;
+
+    @include respond(lg) {
+      padding-top: 0;
+    }
+  }
+
+  &__title {
+    font-family: var(--heading-font-family);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 36px;
+    text-transform: capitalize;
+    color: var(--white-color);
+    max-width: 319px;
+    margin: 0 0 18px;
+
+    @include respond(lg) {
+      max-width: none;
+    }
+
+    @include respond(sm) {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  &__desc {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+    margin: 0 0 30px;
+  }
+
+  &__number {
+    font-family: var(--heading-font-family);
+    font-size: 70px;
+    font-weight: 800;
+    line-height: 80px;
+    color: var(--body-color);
+    margin-top: 130px;
+
+    @include respond(xl) {
+      margin-top: 90px;
+    }
+
+    @include respond(lg) {
+      margin-top: 32px;
+      font-size: 52px;
+      line-height: 60px;
+    }
+  }
+
+  &__images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 356px));
+    gap: 30px;
+    align-items: start;
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond(sm) {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  &__img-box {
+    height: 416px;
+    border-radius: 10px;
+    overflow: hidden;
+
+    &--offset {
+      margin-top: 157px;
+    }
+
+    &:hover .service-emergency__img {
+      transform: scale(1.04);
+    }
+
+    @include respond(xl) {
+      height: 360px;
+
+      &--offset {
+        margin-top: 110px;
+      }
+    }
+
+    @include respond(md) {
+      height: 300px;
+
+      &--offset {
+        margin-top: 60px;
+      }
+    }
+
+    @include respond(sm) {
+      height: 280px;
+
+      &--offset {
+        margin-top: 0;
+      }
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+}
