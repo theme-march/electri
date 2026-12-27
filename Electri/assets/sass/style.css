@@ -27,13 +27,14 @@
 /*----------------------------------------------------
    2. Typography
 ------------------------------------------------------*/
-@import url("https://fonts.googleapis.com/css2?family=Italiana&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Italiana&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 /*--------------------------------------------------------------
 1. Basic Color Variable
 ----------------------------------------------------------------*/
 :root {
   --body-font-family: "Poppins";
   --heading-font-family: "Inter Tight";
+  --display-font-family: "Abril Fatface";
   --primary-color: #c74f0e;
   --title-color: #0b071a;
   --heading-color: #0b071a;
@@ -3795,6 +3796,493 @@ kbd {
 }
 .footer-emergency__legal-sep {
   color: var(--white-color);
+}
+
+/*--------------------------------------------------------------
+  Footer Solar Component
+----------------------------------------------------------------*/
+.footer-solar {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--dark-bg-color);
+  color: var(--white-color);
+}
+.footer-solar__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.footer-solar__bg-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.footer-solar__content {
+  position: relative;
+  z-index: 1;
+}
+.footer-solar__top {
+  padding-top: 120px;
+}
+@media (max-width: 1200px) {
+  .footer-solar__top {
+    padding-top: 100px;
+  }
+}
+@media (max-width: 992px) {
+  .footer-solar__top {
+    padding-top: 80px;
+  }
+}
+@media (max-width: 768px) {
+  .footer-solar__top {
+    padding-top: 64px;
+  }
+}
+@media (max-width: 576px) {
+  .footer-solar__top {
+    padding-top: 50px;
+  }
+}
+.footer-solar__bar {
+  min-height: 130px;
+  padding: 30px 42px 30px 50px;
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-color) 15%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+@media (max-width: 992px) {
+  .footer-solar__bar {
+    flex-wrap: wrap;
+    padding: 28px 32px;
+    gap: 24px;
+  }
+}
+@media (max-width: 576px) {
+  .footer-solar__bar {
+    padding: 24px 20px;
+  }
+}
+.footer-solar__contacts {
+  display: flex;
+  align-items: center;
+  gap: 54px;
+  flex-wrap: wrap;
+}
+@media (max-width: 1200px) {
+  .footer-solar__contacts {
+    gap: 32px;
+  }
+}
+@media (max-width: 576px) {
+  .footer-solar__contacts {
+    gap: 20px;
+  }
+}
+.footer-solar__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footer-solar__contact-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--border-color) 70%, transparent);
+  flex-shrink: 0;
+}
+.footer-solar__contact-icon {
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--white-color);
+}
+.footer-solar__contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.footer-solar__contact-label {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--white-color);
+}
+.footer-solar__contact-value {
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--white-color);
+  transition: all 0.3s ease;
+}
+.footer-solar__contact-value:hover, .footer-solar__contact-value:focus-visible {
+  color: var(--primary-color);
+}
+.footer-solar__newsletter {
+  display: flex;
+  align-items: center;
+  width: 490px;
+  max-width: 100%;
+  height: 60px;
+  background-color: var(--white-color);
+  border-radius: 30px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+@media (max-width: 1200px) {
+  .footer-solar__newsletter {
+    width: 410px;
+  }
+}
+@media (max-width: 992px) {
+  .footer-solar__newsletter {
+    width: 100%;
+  }
+}
+@media (max-width: 576px) {
+  .footer-solar__newsletter {
+    height: auto;
+    flex-direction: column;
+    border-radius: 12px;
+    padding: 8px;
+    gap: 8px;
+  }
+}
+.footer-solar__newsletter-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: transparent;
+  padding: 0 20px 0 30px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--title-color);
+}
+.footer-solar__newsletter-input::-moz-placeholder {
+  color: var(--body-color);
+  opacity: 1;
+}
+.footer-solar__newsletter-input::placeholder {
+  color: var(--body-color);
+  opacity: 1;
+}
+.footer-solar__newsletter-input:focus-visible {
+  outline: none;
+}
+@media (max-width: 576px) {
+  .footer-solar__newsletter-input {
+    height: 46px;
+    padding: 0 16px;
+  }
+}
+.footer-solar__newsletter-btn {
+  min-width: 161px;
+  height: 60px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 30px;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.footer-solar__newsletter-btn:hover, .footer-solar__newsletter-btn:focus-visible {
+  background-color: var(--title-color);
+  color: var(--white-color);
+}
+@media (max-width: 576px) {
+  .footer-solar__newsletter-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 8px;
+  }
+}
+.footer-solar__main {
+  padding: 80px 0;
+}
+@media (max-width: 768px) {
+  .footer-solar__main {
+    padding: 60px 0;
+  }
+}
+@media (max-width: 576px) {
+  .footer-solar__main {
+    padding: 48px 0;
+  }
+}
+.footer-solar__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.9fr 1.05fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 992px) {
+  .footer-solar__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+}
+@media (max-width: 576px) {
+  .footer-solar__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+.footer-solar__logo {
+  display: inline-block;
+}
+.footer-solar__logo-img {
+  display: block;
+}
+.footer-solar__desc {
+  margin-top: 28px;
+  margin-bottom: 30px;
+  max-width: 314px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+}
+.footer-solar__socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.footer-solar__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 44px;
+  border-radius: 6px;
+  border: 2px solid var(--primary-color);
+  background-color: var(--white-color);
+  color: var(--title-color);
+  transition: all 0.3s ease;
+}
+.footer-solar__social-link:hover, .footer-solar__social-link:focus-visible {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+}
+.footer-solar__social-link--active {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+}
+.footer-solar__social-link--active:hover, .footer-solar__social-link--active:focus-visible {
+  background-color: var(--white-color);
+  color: var(--title-color);
+}
+.footer-solar__social-icon {
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1;
+  color: inherit;
+}
+.footer-solar__heading {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--white-color);
+  margin-bottom: 10px;
+}
+.footer-solar__title-line {
+  display: block;
+  max-width: 100%;
+  margin-bottom: 30px;
+}
+.footer-solar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-solar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+  transition: all 0.3s ease;
+}
+.footer-solar__link:hover, .footer-solar__link:focus-visible {
+  color: var(--primary-color);
+}
+.footer-solar__list-icon {
+  display: block;
+  flex-shrink: 0;
+}
+.footer-solar__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 91px);
+  gap: 10px;
+}
+@media (max-width: 576px) {
+  .footer-solar__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.footer-solar__gallery-item {
+  display: block;
+  height: 88px;
+  border-radius: 10px;
+  border: 3px solid var(--primary-color);
+  overflow: hidden;
+  background-color: var(--dark-bg-color);
+}
+.footer-solar__gallery-item:hover .footer-solar__gallery-img {
+  transform: scale(1.08);
+}
+.footer-solar__gallery-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.footer-solar__banner {
+  border-top: 2px dashed color-mix(in srgb, var(--border-color) 12%, transparent);
+  padding: 36px 0;
+}
+@media (max-width: 768px) {
+  .footer-solar__banner {
+    padding: 28px 0;
+  }
+}
+.footer-solar__banner-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 0 24px;
+}
+@media (max-width: 1200px) {
+  .footer-solar__banner-track {
+    gap: 24px;
+  }
+}
+@media (max-width: 992px) {
+  .footer-solar__banner-track {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+}
+@media (max-width: 576px) {
+  .footer-solar__banner-track {
+    gap: 12px;
+  }
+}
+.footer-solar__banner-text {
+  font-family: var(--display-font-family), serif;
+  font-size: clamp(34px, 4.4vw, 84px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--white-color) 20%, transparent);
+  white-space: nowrap;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.footer-solar__banner-text--accent {
+  -webkit-text-stroke: 1.5px var(--primary-color);
+}
+.footer-solar__banner-media {
+  width: clamp(120px, 11.5vw, 220px);
+  height: clamp(54px, 4.6vw, 89px);
+  border-radius: 5px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.footer-solar__banner-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.footer-solar__bottom {
+  border-top: 2px dashed color-mix(in srgb, var(--border-color) 12%, transparent);
+  padding: 24px 0;
+}
+.footer-solar__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-solar__copyright {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+}
+.footer-solar__copyright-brand {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: var(--primary-color);
+  transition: all 0.3s ease;
+}
+.footer-solar__copyright-brand:hover, .footer-solar__copyright-brand:focus-visible {
+  color: var(--white-color);
+}
+.footer-solar__legal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-solar__legal-link {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+  transition: all 0.3s ease;
+}
+.footer-solar__legal-link:hover, .footer-solar__legal-link:focus-visible {
+  color: var(--primary-color);
+}
+.footer-solar__legal-sep {
+  color: color-mix(in srgb, var(--white-color) 60%, transparent);
+  font-size: 16px;
+  line-height: 26px;
 }
 
 /*--------------------------------------------------------------
