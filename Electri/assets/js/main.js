@@ -99,6 +99,7 @@
   function initScripts() {
     serviceSolarTabs();
     testimonialSolarSlider();
+    pricingSolarTabs();
     topbarLanguageDropdown();
     navSidebar();
     headerSearchModal();
@@ -2965,6 +2966,83 @@
       var $nextDot = $dots.eq(nextIndex);
       activateSlide($container, $nextDot.attr("data-slide"));
       $nextDot.trigger("focus");
+    });
+  }
+
+  function pricingSolarTabs() {
+    var $section = $(".pricing-solar");
+    if ($section.length === 0) {
+      return;
+    }
+
+    function activateTab($container, $tab) {
+      var targetId = $tab.attr("aria-controls");
+      if (!targetId) {
+        return;
+      }
+
+      $container
+        .find(".pricing-solar__tab")
+        .removeClass("is-active")
+        .attr({ "aria-selected": "false", tabindex: "-1" });
+      $tab
+        .addClass("is-active")
+        .attr({ "aria-selected": "true", tabindex: "0" });
+
+      $container
+        .find(".pricing-solar__panel")
+        .removeClass("is-active")
+        .attr("hidden", true);
+      $container
+        .find("#" + targetId)
+        .addClass("is-active")
+        .removeAttr("hidden");
+    }
+
+    $document.on("click", ".pricing-solar__tab", function () {
+      var $tab = $(this);
+      var $container = $tab.closest(".pricing-solar");
+      activateTab($container, $tab);
+    });
+
+    $document.on("keydown", ".pricing-solar__tab", function (e) {
+      var key = e.key;
+      if (
+        key !== "ArrowUp" &&
+        key !== "ArrowDown" &&
+        key !== "ArrowRight" &&
+        key !== "ArrowLeft" &&
+        key !== "Home" &&
+        key !== "End"
+      ) {
+        return;
+      }
+
+      var $tab = $(this);
+      var $container = $tab.closest(".pricing-solar");
+      var $tabs = $container.find(".pricing-solar__tab");
+      var total = $tabs.length;
+      if (total === 0) {
+        return;
+      }
+
+      var currentIndex = $tabs.index($tab);
+      var nextIndex = currentIndex;
+
+      if (key === "ArrowDown" || key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % total;
+      } else if (key === "ArrowUp" || key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + total) % total;
+      } else if (key === "Home") {
+        nextIndex = 0;
+      } else if (key === "End") {
+        nextIndex = total - 1;
+      }
+
+      e.preventDefault();
+      var $nextTab = $tabs.eq(nextIndex);
+      activateTab($container, $nextTab);
+      $nextTab.trigger("focus");
     });
   }
 })(jQuery);

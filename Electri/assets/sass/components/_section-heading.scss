@@ -22,6 +22,12 @@
     }
   }
 
+  &--title-light {
+    .section-heading__title {
+      color: var(--white-color);
+    }
+  }
+
   &__eyebrow {
     display: inline-flex;
     align-items: center;
