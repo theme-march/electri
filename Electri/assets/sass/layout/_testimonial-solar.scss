@@ -1,0 +1,325 @@
+/*--------------------------------------------------------------
+  Testimonial Solar Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.testimonial-solar {
+  background-color: var(--smoke-bg-color);
+  padding: 120px 0;
+
+  @include respond(lg) {
+    padding: 90px 0;
+  }
+
+  @include respond(md) {
+    padding: 70px 0;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 756px);
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 336px;
+
+    @include respond(lg) {
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    @include respond(md) {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+
+  &__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  &__heading {
+    max-width: 338px;
+  }
+
+  &__avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  &__avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--white-color);
+    flex-shrink: 0;
+
+    & + .testimonial-solar__avatar,
+    & + .testimonial-solar__plus {
+      margin-left: -16px;
+    }
+  }
+
+  &__avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__plus {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 2px solid var(--white-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: -16px;
+  }
+
+  &__plus-icon {
+    font-size: 14px;
+    font-style: normal;
+    color: var(--white-color);
+    line-height: 1;
+  }
+
+  &__caption {
+    margin: 20px 0 0;
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    text-transform: capitalize;
+    color: var(--body-color);
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  &__slide {
+    display: none;
+    margin: 0;
+
+    &.is-active {
+      display: block;
+    }
+  }
+
+  &__quote {
+    margin: 0;
+    font-family: var(--heading-font-family);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 46px;
+    text-transform: uppercase;
+    color: var(--title-color);
+
+    @include respond(xl) {
+      font-size: 30px;
+      line-height: 40px;
+    }
+
+    @include respond(md) {
+      font-size: 24px;
+      line-height: 34px;
+    }
+
+    @include respond(sm) {
+      font-size: 20px;
+      line-height: 30px;
+    }
+  }
+
+  &__quote-light {
+    font-weight: 400;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    @include respond(sm) {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  }
+
+  &__authors {
+    flex-shrink: 0;
+  }
+
+  &__author {
+    display: none;
+
+    &.is-active {
+      display: block;
+    }
+  }
+
+  &__name {
+    margin: 0;
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    text-transform: capitalize;
+    color: var(--title-color);
+  }
+
+  &__role {
+    margin: 0;
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+  }
+
+  &__divider {
+    flex: 1 1 auto;
+    height: 1px;
+    background-color: var(--border-color);
+
+    @include respond(sm) {
+      display: none;
+    }
+  }
+
+  &__dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 90px;
+    height: 32px;
+    border-radius: 20px;
+    background-color: var(--white-color);
+    box-shadow: 0 10px 50px 0 color-mix(in srgb, var(--black-color), transparent 92%);
+    flex-shrink: 0;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    cursor: pointer;
+    @include transition;
+
+    &:hover {
+      background-color: var(--primary-color);
+      outline: none;
+    }
+
+    &:focus-visible {
+      background-color: var(--primary-color);
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      width: 10px;
+      height: 10px;
+      background-color: var(--primary-color);
+    }
+  }
+
+  &__brands {
+    margin-top: 120px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+
+    @include respond(lg) {
+      margin-top: 80px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include respond(md) {
+      margin-top: 64px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond(sm) {
+      margin-top: 48px;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__brand-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 186px;
+    padding: 24px;
+    background-color: var(--white-color);
+    border-radius: 5px;
+    @include transition;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--black-color), transparent 94%);
+    }
+
+    @include respond(md) {
+      min-height: 140px;
+    }
+  }
+
+  &__brand-card--offset {
+    grid-column: 2;
+
+    @include respond(lg) {
+      grid-column: auto;
+    }
+  }
+
+  &__brand-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 186px;
+    padding: 24px;
+    text-align: center;
+
+    @include respond(md) {
+      min-height: 140px;
+    }
+
+    @include respond(sm) {
+      min-height: auto;
+      padding: 20px 16px;
+    }
+  }
+
+  &__brand-heading {
+    margin: 0;
+    max-width: 217px;
+    font-family: var(--heading-font-family);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 26px;
+    text-transform: uppercase;
+    color: var(--body-color);
+  }
+
+  &__brand-logo {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}

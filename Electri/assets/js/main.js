@@ -98,6 +98,7 @@
 
   function initScripts() {
     serviceSolarTabs();
+    testimonialSolarSlider();
     topbarLanguageDropdown();
     navSidebar();
     headerSearchModal();
@@ -2888,6 +2889,82 @@
       var $nextTab = $tabs.eq(nextIndex);
       activateTab($container, $nextTab);
       $nextTab.trigger("focus");
+    });
+  }
+
+  function testimonialSolarSlider() {
+    var $section = $(".testimonial-solar");
+    if ($section.length === 0) {
+      return;
+    }
+
+    function activateSlide($container, slideIndex) {
+      var $dots = $container.find(".testimonial-solar__dot");
+      var $slides = $container.find(".testimonial-solar__slide");
+      var $authors = $container.find(".testimonial-solar__author");
+
+      $dots.removeClass("is-active").attr("aria-pressed", "false");
+      $dots
+        .filter('[data-slide="' + slideIndex + '"]')
+        .addClass("is-active")
+        .attr("aria-pressed", "true");
+
+      $slides.removeClass("is-active").attr("hidden", true);
+      $slides
+        .filter('[data-slide="' + slideIndex + '"]')
+        .addClass("is-active")
+        .removeAttr("hidden");
+
+      $authors.removeClass("is-active").attr("hidden", true);
+      $authors
+        .filter('[data-slide="' + slideIndex + '"]')
+        .addClass("is-active")
+        .removeAttr("hidden");
+    }
+
+    $document.on("click", ".testimonial-solar__dot", function () {
+      var $dot = $(this);
+      var slideIndex = $dot.attr("data-slide");
+      var $container = $dot.closest(".testimonial-solar");
+      activateSlide($container, slideIndex);
+    });
+
+    $document.on("keydown", ".testimonial-solar__dot", function (e) {
+      var key = e.key;
+      if (
+        key !== "ArrowRight" &&
+        key !== "ArrowLeft" &&
+        key !== "Home" &&
+        key !== "End"
+      ) {
+        return;
+      }
+
+      var $dot = $(this);
+      var $container = $dot.closest(".testimonial-solar");
+      var $dots = $container.find(".testimonial-solar__dot");
+      var total = $dots.length;
+      if (total === 0) {
+        return;
+      }
+
+      var currentIndex = $dots.index($dot);
+      var nextIndex = currentIndex;
+
+      if (key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % total;
+      } else if (key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + total) % total;
+      } else if (key === "Home") {
+        nextIndex = 0;
+      } else if (key === "End") {
+        nextIndex = total - 1;
+      }
+
+      e.preventDefault();
+      var $nextDot = $dots.eq(nextIndex);
+      activateSlide($container, $nextDot.attr("data-slide"));
+      $nextDot.trigger("focus");
     });
   }
 })(jQuery);

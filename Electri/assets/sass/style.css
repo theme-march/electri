@@ -11778,6 +11778,125 @@ kbd {
   margin: 4px 0 0;
 }
 
+/*--------------------------------------------------------------
+  Team Solar Section
+----------------------------------------------------------------*/
+.team-solar {
+  background-color: var(--white-color);
+  padding: 120px 0;
+}
+@media (max-width: 992px) {
+  .team-solar {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .team-solar {
+    padding: 70px 0;
+  }
+}
+.team-solar__header {
+  margin-bottom: 50px;
+}
+@media (max-width: 768px) {
+  .team-solar__header {
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 576px) {
+  .team-solar__header {
+    margin-bottom: 32px;
+  }
+}
+.team-solar__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+}
+@media (max-width: 992px) {
+  .team-solar__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (max-width: 576px) {
+  .team-solar__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+.team-solar__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.team-solar__card:hover .team-solar__img {
+  transform: scale(1.04);
+}
+.team-solar__card:hover .team-solar__link {
+  color: var(--primary-color);
+}
+.team-solar__media {
+  display: block;
+  height: 320px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.team-solar__img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center top;
+     object-position: center top;
+  display: block;
+  transition: all 0.3s ease;
+}
+.team-solar__info {
+  min-height: 88px;
+  padding: 14px 16px;
+  background-color: var(--smoke-bg-color);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+}
+.team-solar__name {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: capitalize;
+  color: var(--title-color);
+}
+.team-solar__link {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.team-solar__link:focus-visible {
+  color: var(--primary-color);
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.team-solar__role {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+}
+
 .portfolio-emergency {
   width: 100%;
   overflow: hidden;
@@ -12989,6 +13108,312 @@ kbd {
     transform: translateY(0);
   }
 }
+/*--------------------------------------------------------------
+  Testimonial Solar Section
+----------------------------------------------------------------*/
+.testimonial-solar {
+  background-color: var(--smoke-bg-color);
+  padding: 120px 0;
+}
+@media (max-width: 992px) {
+  .testimonial-solar {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-solar {
+    padding: 70px 0;
+  }
+}
+.testimonial-solar__top {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 756px);
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 336px;
+}
+@media (max-width: 992px) {
+  .testimonial-solar__top {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-solar__top {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+.testimonial-solar__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.testimonial-solar__heading {
+  max-width: 338px;
+}
+.testimonial-solar__avatars {
+  display: flex;
+  align-items: center;
+}
+.testimonial-solar__avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--white-color);
+  flex-shrink: 0;
+}
+.testimonial-solar__avatar + .testimonial-solar__avatar, .testimonial-solar__avatar + .testimonial-solar__plus {
+  margin-left: -16px;
+}
+.testimonial-solar__avatar-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+}
+.testimonial-solar__plus {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  border: 2px solid var(--white-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: -16px;
+}
+.testimonial-solar__plus-icon {
+  font-size: 14px;
+  font-style: normal;
+  color: var(--white-color);
+  line-height: 1;
+}
+.testimonial-solar__caption {
+  margin: 20px 0 0;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  text-transform: capitalize;
+  color: var(--body-color);
+}
+.testimonial-solar__right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+.testimonial-solar__slide {
+  display: none;
+  margin: 0;
+}
+.testimonial-solar__slide.is-active {
+  display: block;
+}
+.testimonial-solar__quote {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 46px;
+  text-transform: uppercase;
+  color: var(--title-color);
+}
+@media (max-width: 1200px) {
+  .testimonial-solar__quote {
+    font-size: 30px;
+    line-height: 40px;
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-solar__quote {
+    font-size: 24px;
+    line-height: 34px;
+  }
+}
+@media (max-width: 576px) {
+  .testimonial-solar__quote {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+.testimonial-solar__quote-light {
+  font-weight: 400;
+}
+.testimonial-solar__footer {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+@media (max-width: 576px) {
+  .testimonial-solar__footer {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+.testimonial-solar__authors {
+  flex-shrink: 0;
+}
+.testimonial-solar__author {
+  display: none;
+}
+.testimonial-solar__author.is-active {
+  display: block;
+}
+.testimonial-solar__name {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: capitalize;
+  color: var(--title-color);
+}
+.testimonial-solar__role {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+}
+.testimonial-solar__divider {
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: var(--border-color);
+}
+@media (max-width: 576px) {
+  .testimonial-solar__divider {
+    display: none;
+  }
+}
+.testimonial-solar__dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 90px;
+  height: 32px;
+  border-radius: 20px;
+  background-color: var(--white-color);
+  box-shadow: 0 10px 50px 0 color-mix(in srgb, var(--black-color), transparent 92%);
+  flex-shrink: 0;
+}
+.testimonial-solar__dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--border-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.testimonial-solar__dot:hover {
+  background-color: var(--primary-color);
+  outline: none;
+}
+.testimonial-solar__dot:focus-visible {
+  background-color: var(--primary-color);
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+.testimonial-solar__dot.is-active {
+  width: 10px;
+  height: 10px;
+  background-color: var(--primary-color);
+}
+.testimonial-solar__brands {
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 992px) {
+  .testimonial-solar__brands {
+    margin-top: 80px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .testimonial-solar__brands {
+    margin-top: 64px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 576px) {
+  .testimonial-solar__brands {
+    margin-top: 48px;
+    grid-template-columns: 1fr;
+  }
+}
+.testimonial-solar__brand-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 186px;
+  padding: 24px;
+  background-color: var(--white-color);
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+.testimonial-solar__brand-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--black-color), transparent 94%);
+}
+@media (max-width: 768px) {
+  .testimonial-solar__brand-card {
+    min-height: 140px;
+  }
+}
+.testimonial-solar__brand-card--offset {
+  grid-column: 2;
+}
+@media (max-width: 992px) {
+  .testimonial-solar__brand-card--offset {
+    grid-column: auto;
+  }
+}
+.testimonial-solar__brand-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 186px;
+  padding: 24px;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .testimonial-solar__brand-label {
+    min-height: 140px;
+  }
+}
+@media (max-width: 576px) {
+  .testimonial-solar__brand-label {
+    min-height: auto;
+    padding: 20px 16px;
+  }
+}
+.testimonial-solar__brand-heading {
+  margin: 0;
+  max-width: 217px;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  text-transform: uppercase;
+  color: var(--body-color);
+}
+.testimonial-solar__brand-logo {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 /*--------------------------------------------------------------
   Blog Home Section
 ----------------------------------------------------------------*/
