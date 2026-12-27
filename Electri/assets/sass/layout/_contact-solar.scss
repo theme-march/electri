@@ -1,0 +1,279 @@
+/*--------------------------------------------------------------
+  Contact Solar Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.contact-solar {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--smoke-bg-color);
+  padding: 120px 0;
+
+  @include respond(xl) {
+    padding: 100px 0;
+  }
+
+  @include respond(lg) {
+    padding: 90px 0;
+  }
+
+  @include respond(md) {
+    padding: 70px 0;
+  }
+
+  @include respond(sm) {
+    padding: 60px 0;
+  }
+
+  &__bg {
+    position: absolute;
+    top: 4px;
+    right: 0;
+    bottom: 0;
+    width: min(822px, 43vw);
+    pointer-events: none;
+    z-index: 1;
+
+    @include respond(xl) {
+      width: min(560px, 39vw);
+    }
+
+    @include respond(lg) {
+      display: none;
+    }
+  }
+
+  &__bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+    display: block;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__head {
+    max-width: 450px;
+    margin-bottom: 50px;
+
+    @include respond(md) {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+
+    @include respond(xl) {
+      gap: 40px;
+    }
+
+    @include respond(md) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 36px;
+    }
+  }
+
+  &__card {
+    flex: 0 0 533px;
+    max-width: 100%;
+    background-color: var(--white-color);
+    border-radius: 10px;
+    padding: 45px;
+
+    @include respond(lg) {
+      flex: 0 1 533px;
+    }
+
+    @include respond(md) {
+      flex: 1 1 auto;
+      width: 100%;
+      padding: 36px 28px;
+    }
+
+    @include respond(sm) {
+      padding: 28px 20px;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+
+    @include respond(sm) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__field {
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    background-color: var(--smoke-bg-color);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 17px 20px;
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--title-color);
+    @include transition;
+
+    &::placeholder {
+      color: var(--body-color);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+  }
+
+  &__input {
+    height: 60px;
+  }
+
+  &__textarea {
+    height: 175px;
+    resize: vertical;
+    display: block;
+  }
+
+  &__submit {
+    width: 100%;
+    height: 60px;
+    border: 0;
+    border-radius: 5px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-transform: uppercase;
+    cursor: pointer;
+    @include transition;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--title-color);
+      color: var(--white-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    flex-shrink: 0;
+  }
+
+  &__info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__info-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__info-label {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 26px;
+    text-transform: uppercase;
+    color: var(--title-color);
+  }
+
+  &__info-value {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+    @include transition;
+
+    &--link {
+      &:hover,
+      &:focus-visible {
+        color: var(--primary-color);
+      }
+    }
+  }
+
+  &__socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__social-link {
+    @include flex-center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--black-color);
+    color: var(--white-color);
+    @include transition;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    &--active {
+      background-color: var(--primary-color);
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--title-color);
+      }
+    }
+  }
+
+  &__social-icon {
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1;
+    color: inherit;
+  }
+}

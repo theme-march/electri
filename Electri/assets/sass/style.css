@@ -13098,6 +13098,266 @@ kbd {
 }
 
 /*--------------------------------------------------------------
+  Contact Solar Section
+----------------------------------------------------------------*/
+.contact-solar {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--smoke-bg-color);
+  padding: 120px 0;
+}
+@media (max-width: 1200px) {
+  .contact-solar {
+    padding: 100px 0;
+  }
+}
+@media (max-width: 992px) {
+  .contact-solar {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .contact-solar {
+    padding: 70px 0;
+  }
+}
+@media (max-width: 576px) {
+  .contact-solar {
+    padding: 60px 0;
+  }
+}
+.contact-solar__bg {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  bottom: 0;
+  width: min(822px, 43vw);
+  pointer-events: none;
+  z-index: 1;
+}
+@media (max-width: 1200px) {
+  .contact-solar__bg {
+    width: min(560px, 39vw);
+  }
+}
+@media (max-width: 992px) {
+  .contact-solar__bg {
+    display: none;
+  }
+}
+.contact-solar__bg-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: right bottom;
+     object-position: right bottom;
+  display: block;
+}
+.contact-solar__inner {
+  position: relative;
+  z-index: 2;
+}
+.contact-solar__head {
+  max-width: 450px;
+  margin-bottom: 50px;
+}
+@media (max-width: 768px) {
+  .contact-solar__head {
+    margin-bottom: 36px;
+  }
+}
+.contact-solar__content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+@media (max-width: 1200px) {
+  .contact-solar__content {
+    gap: 40px;
+  }
+}
+@media (max-width: 768px) {
+  .contact-solar__content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 36px;
+  }
+}
+.contact-solar__card {
+  flex: 0 0 533px;
+  max-width: 100%;
+  background-color: var(--white-color);
+  border-radius: 10px;
+  padding: 45px;
+}
+@media (max-width: 992px) {
+  .contact-solar__card {
+    flex: 0 1 533px;
+  }
+}
+@media (max-width: 768px) {
+  .contact-solar__card {
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 36px 28px;
+  }
+}
+@media (max-width: 576px) {
+  .contact-solar__card {
+    padding: 28px 20px;
+  }
+}
+.contact-solar__form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.contact-solar__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+@media (max-width: 576px) {
+  .contact-solar__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.contact-solar__field--full {
+  grid-column: 1/-1;
+}
+.contact-solar__input, .contact-solar__textarea {
+  width: 100%;
+  background-color: var(--smoke-bg-color);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 17px 20px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--title-color);
+  transition: all 0.3s ease;
+}
+.contact-solar__input::-moz-placeholder, .contact-solar__textarea::-moz-placeholder {
+  color: var(--body-color);
+  opacity: 1;
+}
+.contact-solar__input::placeholder, .contact-solar__textarea::placeholder {
+  color: var(--body-color);
+  opacity: 1;
+}
+.contact-solar__input:focus-visible, .contact-solar__textarea:focus-visible {
+  outline: none;
+  border-color: var(--primary-color);
+}
+.contact-solar__input {
+  height: 60px;
+}
+.contact-solar__textarea {
+  height: 175px;
+  resize: vertical;
+  display: block;
+}
+.contact-solar__submit {
+  width: 100%;
+  height: 60px;
+  border: 0;
+  border-radius: 5px;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.contact-solar__submit:hover, .contact-solar__submit:focus-visible {
+  background-color: var(--title-color);
+  color: var(--white-color);
+}
+.contact-solar__submit:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+.contact-solar__info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  flex-shrink: 0;
+}
+.contact-solar__info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-solar__info-item {
+  display: flex;
+  flex-direction: column;
+}
+.contact-solar__info-label {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 26px;
+  text-transform: uppercase;
+  color: var(--title-color);
+}
+.contact-solar__info-value {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+  transition: all 0.3s ease;
+}
+.contact-solar__info-value--link:hover, .contact-solar__info-value--link:focus-visible {
+  color: var(--primary-color);
+}
+.contact-solar__socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.contact-solar__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: var(--black-color);
+  color: var(--white-color);
+  transition: all 0.3s ease;
+}
+.contact-solar__social-link:hover, .contact-solar__social-link:focus-visible {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+}
+.contact-solar__social-link:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+.contact-solar__social-link--active {
+  background-color: var(--primary-color);
+}
+.contact-solar__social-link--active:hover, .contact-solar__social-link--active:focus-visible {
+  background-color: var(--title-color);
+}
+.contact-solar__social-icon {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1;
+  color: inherit;
+}
+
+/*--------------------------------------------------------------
   Testimonial Home Section
 ----------------------------------------------------------------*/
 .testimonial-home {
