@@ -1,0 +1,300 @@
+/*--------------------------------------------------------------
+  Hero Emergency Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.hero-emergency {
+  position: relative;
+  overflow: hidden;
+
+  &__top {
+    position: relative;
+    background-color: var(--smoke-bg-color);
+    padding: 168px 0 366px;
+    overflow: hidden;
+
+    @include respond(xl) {
+      padding: 140px 0 300px;
+    }
+
+    @include respond(lg) {
+      padding: 130px 0 250px;
+    }
+
+    @include respond(md) {
+      padding: 120px 0 200px;
+    }
+
+    @include respond(sm) {
+      padding: 108px 0 150px;
+    }
+  }
+
+  &__glow {
+    position: absolute;
+    top: -43px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1025px;
+    height: 1025px;
+    border-radius: 50%;
+    background-color: var(--white-color);
+    pointer-events: none;
+    z-index: 0;
+
+    @include respond(lg) {
+      width: 760px;
+      height: 760px;
+    }
+
+    @include respond(md) {
+      width: 540px;
+      height: 540px;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__title {
+    font-family: var(--heading-font-family);
+    font-size: 66px;
+    font-weight: 600;
+    line-height: 74px;
+    text-transform: capitalize;
+    color: var(--title-color);
+    max-width: 738px;
+    margin: 0 0 24px;
+
+    @include respond(xl) {
+      font-size: 56px;
+      line-height: 64px;
+    }
+
+    @include respond(lg) {
+      font-size: 46px;
+      line-height: 54px;
+    }
+
+    @include respond(md) {
+      font-size: 38px;
+      line-height: 46px;
+    }
+
+    @include respond(sm) {
+      font-size: 30px;
+      line-height: 38px;
+    }
+  }
+
+  &__desc {
+    font-family: var(--body-font-family);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--body-color);
+    max-width: 714px;
+    margin: 0 0 38px;
+
+    @include respond(sm) {
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 28px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px 30px;
+  }
+
+  &__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      .hero-emergency__call-icon-wrap {
+        background-color: var(--primary-color);
+      }
+
+      .hero-emergency__phone {
+        color: var(--primary-color);
+      }
+    }
+  }
+
+  &__call-icon-wrap {
+    @include flex-center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: var(--title-color);
+    flex-shrink: 0;
+    transition: background-color 0.3s ease;
+
+    @include respond(sm) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__call-icon {
+    display: block;
+  }
+
+  &__phone {
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 34px;
+    color: var(--title-color);
+    white-space: nowrap;
+    transition: color 0.3s ease;
+
+    @include respond(sm) {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+
+  &__bottom {
+    position: relative;
+    background-color: var(--title-color);
+    background-image: repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--white-color), transparent 96%) 0,
+      color-mix(in srgb, var(--white-color), transparent 96%) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+    padding: 1px 0 120px;
+
+    @include respond(lg) {
+      padding-bottom: 90px;
+    }
+
+    @include respond(md) {
+      padding-bottom: 70px;
+    }
+  }
+
+  &__media {
+    position: relative;
+    z-index: 2;
+    margin-top: -278px;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 534px;
+
+    @include respond(xl) {
+      margin-top: -230px;
+      height: 460px;
+    }
+
+    @include respond(lg) {
+      margin-top: -190px;
+      height: 390px;
+    }
+
+    @include respond(md) {
+      margin-top: -150px;
+      height: 320px;
+    }
+
+    @include respond(sm) {
+      margin-top: -115px;
+      height: 240px;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__play-wrap {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 56px;
+    margin-top: 120px;
+
+    @include respond(xl) {
+      gap: 36px 32px;
+      margin-top: 90px;
+    }
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-top: 72px;
+    }
+
+    @include respond(sm) {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 56px;
+    }
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__stat-icon {
+    display: block;
+    flex-shrink: 0;
+    margin-bottom: 30px;
+
+    @include respond(md) {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__stat-title {
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 34px;
+    color: var(--white-color);
+    max-width: 210px;
+    margin: 0 0 14px;
+
+    @include respond(md) {
+      font-size: 20px;
+      line-height: 28px;
+      max-width: none;
+    }
+  }
+
+  &__stat-desc {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+    margin: 0;
+  }
+}

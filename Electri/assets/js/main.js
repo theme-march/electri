@@ -97,6 +97,7 @@
   }
 
   function initScripts() {
+    topbarLanguageDropdown();
     navSidebar();
     headerSearchModal();
     serviceHomeSlider();
@@ -2754,6 +2755,62 @@
         $item.addClass("is-open");
         $trigger.attr("aria-expanded", "true");
         $panel.removeAttr("hidden").stop(true, true).hide().slideDown(240);
+      }
+    });
+  }
+
+  function topbarLanguageDropdown() {
+    var $lang = $(".site-topbar__lang");
+    if ($lang.length === 0) {
+      return;
+    }
+
+    function closeAll() {
+      $lang.removeClass("site-topbar__lang--open");
+      $lang.find(".site-topbar__lang-btn").attr("aria-expanded", "false");
+    }
+
+    $document.on("click", ".site-topbar__lang-btn", function (e) {
+      e.stopPropagation();
+      var $btn = $(this);
+      var $wrapper = $btn.closest(".site-topbar__lang");
+      var willOpen = !$wrapper.hasClass("site-topbar__lang--open");
+
+      closeAll();
+
+      if (willOpen === true) {
+        $wrapper.addClass("site-topbar__lang--open");
+        $btn.attr("aria-expanded", "true");
+      }
+    });
+
+    $document.on("click", ".site-topbar__lang-option", function () {
+      var $option = $(this);
+      var $wrapper = $option.closest(".site-topbar__lang");
+      var selectedText = $.trim($option.text());
+
+      $wrapper.find(".site-topbar__lang-label").text(selectedText);
+      $wrapper
+        .find(".site-topbar__lang-option")
+        .removeClass("is-active")
+        .attr("aria-selected", "false");
+      $option.addClass("is-active").attr("aria-selected", "true");
+      $wrapper.removeClass("site-topbar__lang--open");
+      $wrapper
+        .find(".site-topbar__lang-btn")
+        .attr("aria-expanded", "false")
+        .trigger("focus");
+    });
+
+    $document.on("click.topbarLang", function (e) {
+      if ($(e.target).closest(".site-topbar__lang").length === 0) {
+        closeAll();
+      }
+    });
+
+    $document.on("keydown.topbarLang", function (e) {
+      if (e.key === "Escape") {
+        closeAll();
       }
     });
   }
