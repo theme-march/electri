@@ -97,6 +97,7 @@
   }
 
   function initScripts() {
+    serviceSolarTabs();
     topbarLanguageDropdown();
     navSidebar();
     headerSearchModal();
@@ -2812,6 +2813,81 @@
       if (e.key === "Escape") {
         closeAll();
       }
+    });
+  }
+
+  function serviceSolarTabs() {
+    var $section = $(".service-solar");
+    if ($section.length === 0) {
+      return;
+    }
+
+    function activateTab($container, $tab) {
+      var targetId = $tab.attr("aria-controls");
+      if (!targetId) {
+        return;
+      }
+
+      $container
+        .find(".service-solar__tab")
+        .removeClass("is-active")
+        .attr({ "aria-selected": "false", tabindex: "-1" });
+      $tab
+        .addClass("is-active")
+        .attr({ "aria-selected": "true", tabindex: "0" });
+
+      $container
+        .find(".service-solar__panel")
+        .removeClass("is-active")
+        .attr("hidden", true);
+      $container
+        .find("#" + targetId)
+        .addClass("is-active")
+        .removeAttr("hidden");
+    }
+
+    $document.on("click", ".service-solar__tab", function () {
+      var $tab = $(this);
+      var $container = $tab.closest(".service-solar");
+      activateTab($container, $tab);
+    });
+
+    $document.on("keydown", ".service-solar__tab", function (e) {
+      var key = e.key;
+      if (
+        key !== "ArrowRight" &&
+        key !== "ArrowLeft" &&
+        key !== "Home" &&
+        key !== "End"
+      ) {
+        return;
+      }
+
+      var $tab = $(this);
+      var $container = $tab.closest(".service-solar");
+      var $tabs = $container.find(".service-solar__tab");
+      var total = $tabs.length;
+      if (total === 0) {
+        return;
+      }
+
+      var currentIndex = $tabs.index($tab);
+      var nextIndex = currentIndex;
+
+      if (key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % total;
+      } else if (key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + total) % total;
+      } else if (key === "Home") {
+        nextIndex = 0;
+      } else if (key === "End") {
+        nextIndex = total - 1;
+      }
+
+      e.preventDefault();
+      var $nextTab = $tabs.eq(nextIndex);
+      activateTab($container, $nextTab);
+      $nextTab.trigger("focus");
     });
   }
 })(jQuery);

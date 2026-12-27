@@ -199,6 +199,22 @@
       }
     }
   }
+
+  &--primary {
+    color: var(--primary-color);
+
+    .read-more-btn__dot {
+      background-color: var(--primary-color);
+    }
+
+    &:hover {
+      color: var(--title-color);
+
+      .read-more-btn__dot {
+        background-color: var(--title-color);
+      }
+    }
+  }
 }
 
 .play-btn {
