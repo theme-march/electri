@@ -179,6 +179,26 @@
       transform: translateX(3px);
     }
   }
+
+  &--light {
+    color: var(--white-color);
+
+    .read-more-btn__dot {
+      background-color: var(--primary-color);
+    }
+
+    &:hover {
+      color: var(--primary-color);
+
+      .read-more-btn__dot {
+        background-color: color-mix(
+          in srgb,
+          var(--primary-color),
+          var(--white-color) 15%
+        );
+      }
+    }
+  }
 }
 
 .play-btn {
@@ -320,6 +340,26 @@
 
     .pill-arrow-btn__icon {
       transform: translateX(3px);
+    }
+  }
+
+  &--dark {
+    background-color: var(--title-color);
+    color: var(--white-color);
+
+    .pill-arrow-btn__icon-wrap {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+    }
+
+    &:hover {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+
+      .pill-arrow-btn__icon-wrap {
+        background-color: var(--white-color);
+        color: var(--primary-color);
+      }
     }
   }
 }
