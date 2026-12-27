@@ -1,0 +1,203 @@
+/*--------------------------------------------------------------
+  Blog Solar Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.blog-solar {
+  background-color: var(--body-bg-color);
+  padding: 120px 0;
+
+  @include respond(xl) {
+    padding: 100px 0;
+  }
+
+  @include respond(lg) {
+    padding: 90px 0;
+  }
+
+  @include respond(md) {
+    padding: 70px 0;
+  }
+
+  @include respond(sm) {
+    padding: 60px 0;
+  }
+
+  &__head {
+    margin-bottom: 50px;
+
+    @include respond(md) {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @include respond(md) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--smoke-bg-color);
+    border-radius: 10px;
+    overflow: hidden;
+
+    &:hover {
+      .blog-solar__img {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__media {
+    display: block;
+    height: 265px;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    @include respond(sm) {
+      height: 220px;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 30px 0 30px 30px;
+
+    @include respond(sm) {
+      padding: 24px 0 24px 20px;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  &__author {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__author-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__author-name {
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-transform: capitalize;
+    color: var(--body-color);
+    white-space: nowrap;
+  }
+
+  &__date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 157px;
+    height: 50px;
+    padding: 0 24px;
+    border-radius: 30px 0 0 30px;
+    background-color: var(--primary-color);
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    @include respond(xl) {
+      min-width: 136px;
+      height: 44px;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding-right: 30px;
+
+    @include respond(sm) {
+      padding-right: 20px;
+    }
+  }
+
+  &__category {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-transform: capitalize;
+    color: var(--body-color);
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    text-transform: capitalize;
+    color: var(--title-color);
+
+    @include respond(sm) {
+      font-size: 21px;
+      line-height: 29px;
+    }
+  }
+
+  &__title-link {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    @include transition;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--primary-color);
+    }
+  }
+
+  &__action {
+    margin-top: auto;
+  }
+}
