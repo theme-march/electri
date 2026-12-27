@@ -102,6 +102,7 @@
     serviceHomeSlider();
     serviceCommercialNav();
     projectCommercialTabs();
+    faqCommercialAccordion();
     initActiveNav();
     stickyHeader();
     modalVideo();
@@ -2715,6 +2716,45 @@
       var $nextTab = $tabs.eq(nextIndex);
       activateTab($container, $nextTab);
       $nextTab.trigger("focus");
+    });
+  }
+
+  function faqCommercialAccordion() {
+    var $section = $(".faq-commercial");
+    if ($section.length === 0) {
+      return;
+    }
+
+    $document.on("click", ".faq-commercial__trigger", function () {
+      var $trigger = $(this);
+      var $item = $trigger.closest(".faq-commercial__item");
+      var $list = $item.closest(".faq-commercial__list");
+      var $panel = $item.find(".faq-commercial__panel");
+      var isOpen = $item.hasClass("is-open");
+
+      $list.find(".faq-commercial__item").not($item).each(function () {
+        var $other = $(this);
+        $other.removeClass("is-open");
+        $other.find(".faq-commercial__trigger").attr("aria-expanded", "false");
+        $other
+          .find(".faq-commercial__panel")
+          .stop(true, true)
+          .slideUp(240, function () {
+            $(this).attr("hidden", true);
+          });
+      });
+
+      if (isOpen === true) {
+        $item.removeClass("is-open");
+        $trigger.attr("aria-expanded", "false");
+        $panel.stop(true, true).slideUp(240, function () {
+          $(this).attr("hidden", true);
+        });
+      } else {
+        $item.addClass("is-open");
+        $trigger.attr("aria-expanded", "true");
+        $panel.removeAttr("hidden").stop(true, true).hide().slideDown(240);
+      }
     });
   }
 })(jQuery);

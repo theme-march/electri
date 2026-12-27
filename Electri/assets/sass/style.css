@@ -5476,7 +5476,7 @@ kbd {
   border-top-color: var(--title-color);
 }
 .project-commercial__tab.is-active .project-commercial__tab-arrow {
-  width: 19px;
+  width: 20px;
   opacity: 1;
   margin-right: 0;
 }
@@ -5687,6 +5687,457 @@ kbd {
     transform: translateY(0);
   }
 }
+/*--------------------------------------------------------------
+  FAQ Commercial Section
+----------------------------------------------------------------*/
+.faq-commercial {
+  background-color: var(--body-bg-color);
+  padding: 120px 0;
+}
+@media (max-width: 992px) {
+  .faq-commercial {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .faq-commercial {
+    padding: 70px 0;
+  }
+}
+.faq-commercial__header {
+  margin-bottom: 50px;
+}
+@media (max-width: 992px) {
+  .faq-commercial__header {
+    margin-bottom: 36px;
+  }
+}
+.faq-commercial__body {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 60px;
+  align-items: start;
+}
+@media (max-width: 1200px) {
+  .faq-commercial__body {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+@media (max-width: 992px) {
+  .faq-commercial__body {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+.faq-commercial__info {
+  background-color: var(--primary-color);
+  border-radius: 20px;
+  min-height: 474px;
+  padding: 78px 25px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+@media (max-width: 992px) {
+  .faq-commercial__info {
+    min-height: 0;
+    padding: 48px 24px;
+  }
+}
+.faq-commercial__logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 30px;
+}
+.faq-commercial__info-text {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+  max-width: 340px;
+  margin: 0 0 28px;
+}
+.faq-commercial__rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 180px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--white-color);
+  margin-bottom: 38px;
+}
+.faq-commercial__star {
+  display: block;
+  flex-shrink: 0;
+}
+.faq-commercial__reviews {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+  margin: 0 0 18px;
+}
+.faq-commercial__avatars {
+  display: inline-flex;
+  align-items: center;
+}
+.faq-commercial__avatar {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 2px solid var(--white-color);
+  flex-shrink: 0;
+}
+.faq-commercial__avatar:not(:first-child) {
+  margin-left: -24px;
+}
+.faq-commercial__avatar-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--white-color);
+  color: var(--primary-color);
+  font-family: var(--heading-font-family);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  margin-left: -24px;
+  flex-shrink: 0;
+}
+.faq-commercial__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.faq-commercial__item {
+  background-color: var(--smoke-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease, border-radius 0.3s ease;
+}
+.faq-commercial__item.is-open {
+  background-color: var(--title-color);
+  border-color: var(--title-color);
+  border-radius: 30px 30px 20px 20px;
+}
+.faq-commercial__item.is-open .faq-commercial__trigger {
+  background-color: var(--primary-color);
+}
+.faq-commercial__item.is-open .faq-commercial__question {
+  color: var(--white-color);
+}
+.faq-commercial__item.is-open .faq-commercial__icon-wrap {
+  background-color: var(--white-color);
+}
+.faq-commercial__item.is-open .faq-commercial__icon--plus {
+  display: none;
+}
+.faq-commercial__item.is-open .faq-commercial__icon--minus {
+  display: block;
+}
+.faq-commercial__item-heading {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1;
+}
+.faq-commercial__trigger {
+  width: 100%;
+  min-height: 60px;
+  padding: 5px 5px 5px 30px;
+  border: none;
+  border-radius: 30px;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+@media (max-width: 576px) {
+  .faq-commercial__trigger {
+    padding: 6px 6px 6px 20px;
+  }
+}
+.faq-commercial__question {
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  text-transform: capitalize;
+  color: var(--title-color);
+  transition: color 0.3s ease;
+}
+@media (max-width: 576px) {
+  .faq-commercial__question {
+    font-size: 17px;
+    line-height: 24px;
+  }
+}
+.faq-commercial__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--title-color);
+  flex-shrink: 0;
+  transition: background-color 0.3s ease;
+}
+@media (max-width: 576px) {
+  .faq-commercial__icon-wrap {
+    width: 42px;
+    height: 42px;
+  }
+}
+.faq-commercial__icon {
+  display: block;
+}
+.faq-commercial__icon--minus {
+  display: none;
+}
+.faq-commercial__panel {
+  padding: 24px 30px 28px;
+}
+@media (max-width: 576px) {
+  .faq-commercial__panel {
+    padding: 18px 20px 22px;
+  }
+}
+.faq-commercial__answer {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white-color);
+  margin: 0;
+  max-width: 736px;
+}
+
+/*--------------------------------------------------------------
+  Blog Commercial Section
+----------------------------------------------------------------*/
+.blog-commercial {
+  background-color: var(--smoke-bg-color);
+  padding: 120px 0;
+}
+@media (max-width: 992px) {
+  .blog-commercial {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .blog-commercial {
+    padding: 70px 0;
+  }
+}
+.blog-commercial__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+@media (max-width: 768px) {
+  .blog-commercial__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+}
+.blog-commercial__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+@media (max-width: 992px) {
+  .blog-commercial__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (max-width: 768px) {
+  .blog-commercial__grid {
+    grid-template-columns: 1fr;
+  }
+}
+.blog-commercial__card {
+  background-color: var(--white-color);
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease;
+}
+@media (max-width: 576px) {
+  .blog-commercial__card {
+    padding: 22px;
+  }
+}
+.blog-commercial__card:hover {
+  transform: translateY(-4px);
+}
+.blog-commercial__card:hover .blog-commercial__arrow-btn {
+  background-color: var(--primary-color);
+}
+.blog-commercial__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+.blog-commercial__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--body-color);
+}
+.blog-commercial__meta-icon {
+  display: block;
+  flex-shrink: 0;
+}
+.blog-commercial__title {
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  text-transform: capitalize;
+  color: var(--title-color);
+  margin: 0 0 36px;
+}
+@media (max-width: 576px) {
+  .blog-commercial__title {
+    font-size: 20px;
+    line-height: 28px;
+    margin-bottom: 28px;
+  }
+}
+.blog-commercial__title-link {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+.blog-commercial__title-link:hover, .blog-commercial__title-link:focus-visible {
+  color: var(--primary-color);
+}
+.blog-commercial__media {
+  position: relative;
+  width: 100%;
+}
+.blog-commercial__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360/256;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.blog-commercial__date {
+  position: absolute;
+  top: -20px;
+  right: 20px;
+  width: 70px;
+  min-height: 91px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--black-color), transparent 90%);
+}
+.blog-commercial__date-top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+}
+.blog-commercial__date-day {
+  display: block;
+  font-family: var(--heading-font-family);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--white-color);
+}
+.blog-commercial__date-month {
+  display: block;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--white-color);
+}
+.blog-commercial__date-year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  background-color: var(--white-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--title-color);
+}
+.blog-commercial__arrow-btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--title-color);
+  color: var(--white-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.blog-commercial__arrow-btn--active {
+  background-color: var(--primary-color);
+}
+.blog-commercial__arrow-btn:hover, .blog-commercial__arrow-btn:focus-visible {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  transform: translateX(2px);
+}
+.blog-commercial__arrow-icon {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1;
+  color: inherit;
+}
+
 /*--------------------------------------------------------------
   How It Works Section
 ----------------------------------------------------------------*/
