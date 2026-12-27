@@ -22,14 +22,8 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 
-    &.tm-gescout_sticky {
-      background-color: var(--white-color);
-    }
-
-    &.tm-gescout_show {
-      background-color: var(--white-color);
-      box-shadow: 0 10px 30px
-        color-mix(in srgb, var(--black-color), transparent 90%);
+    .site-header__logo-img--light {
+      display: none;
     }
 
     .site-header__nav-link {
@@ -43,6 +37,29 @@
 
     .tm-munu_toggle {
       color: var(--title-color);
+    }
+
+    &.tm-gescout_sticky,
+    &.tm-gescout_show {
+      .site-header__logo-img--dark {
+        display: none;
+      }
+
+      .site-header__logo-img--light {
+        display: block;
+      }
+
+      .site-header__nav-link {
+        color: var(--white-color);
+      }
+
+      .site-header__nav-underline {
+        background-color: var(--white-color);
+      }
+
+      .tm-munu_toggle {
+        color: var(--white-color);
+      }
     }
   }
 
