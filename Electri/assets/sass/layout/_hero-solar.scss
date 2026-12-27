@@ -1,0 +1,206 @@
+/*--------------------------------------------------------------
+  Hero Solar Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.hero-solar {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--white-color);
+  padding-top: 188px;
+
+  @include respond(xl) {
+    padding-top: 160px;
+  }
+
+  @include respond(lg) {
+    padding-top: 140px;
+  }
+
+  @include respond(md) {
+    padding-top: 120px;
+  }
+
+  @include respond(sm) {
+    padding-top: 108px;
+  }
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    text-transform: uppercase;
+    color: var(--title-color);
+    margin: 0 0 28px;
+
+    @include respond(md) {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    @include respond(sm) {
+      font-size: 14px;
+      line-height: 20px;
+      margin-bottom: 16px;
+    }
+  }
+
+  &__title {
+    font-family: var(--heading-font-family);
+    font-size: 66px;
+    font-weight: 600;
+    line-height: 74px;
+    text-transform: uppercase;
+    color: var(--title-color);
+    max-width: 975px;
+    margin: 0 0 34px;
+
+    @include respond(xl) {
+      font-size: 56px;
+      line-height: 66px;
+    }
+
+    @include respond(lg) {
+      font-size: 46px;
+      line-height: 56px;
+      margin-bottom: 28px;
+    }
+
+    @include respond(md) {
+      font-size: 36px;
+      line-height: 46px;
+      margin-bottom: 24px;
+    }
+
+    @include respond(sm) {
+      font-size: 28px;
+      line-height: 38px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__title-line {
+    display: block;
+
+    @include respond(md) {
+      display: inline;
+    }
+  }
+
+  &__inline-icons {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 12px;
+    transform: translateY(-4px);
+
+    @include respond(md) {
+      margin: 0 8px;
+      transform: translateY(-2px);
+    }
+
+    @include respond(sm) {
+      margin: 0 6px;
+    }
+  }
+
+  &__icon-badge {
+    @include flex-center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &--light {
+      background-color: var(--white-color);
+    }
+
+    &--primary {
+      background-color: var(--primary-color);
+    }
+
+    @include respond(lg) {
+      width: 42px;
+      height: 42px;
+    }
+
+    @include respond(md) {
+      width: 36px;
+      height: 36px;
+    }
+
+    @include respond(sm) {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+
+    @include respond(lg) {
+      transform: scale(0.85);
+    }
+
+    @include respond(md) {
+      transform: scale(0.72);
+    }
+
+    @include respond(sm) {
+      transform: scale(0.65);
+    }
+  }
+
+  &__house-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin-top: 120px;
+    line-height: 0;
+
+    @include respond(xl) {
+      margin-top: 84px;
+    }
+
+    @include respond(lg) {
+      margin-top: 60px;
+    }
+
+    @include respond(md) {
+      margin-top: 44px;
+    }
+
+    @include respond(sm) {
+      margin-top: 32px;
+    }
+  }
+
+  &__house-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
