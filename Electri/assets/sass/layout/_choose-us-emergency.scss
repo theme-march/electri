@@ -1,0 +1,337 @@
+/*--------------------------------------------------------------
+  Choose Us Emergency Section
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.choose-us-emergency {
+  position: relative;
+
+  &__top {
+    background-color: var(--title-color);
+    padding: 96px 0 125px;
+    overflow: hidden;
+
+    @include respond(lg) {
+      padding: 80px 0 140px;
+    }
+
+    @include respond(md) {
+      padding: 64px 0 120px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 473px) minmax(0, 1fr) minmax(0, 395px);
+    align-items: center;
+    gap: 30px;
+
+    @include respond(xl) {
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr) minmax(0, 350px);
+      gap: 24px;
+    }
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__desc {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+    max-width: 420px;
+    margin: 24px 0 36px;
+
+    @include respond(lg) {
+      max-width: none;
+    }
+  }
+
+  &__visual {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    align-self: end;
+    margin-bottom: -125px;
+
+    @include respond(lg) {
+      margin-bottom: 0;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__circle-outer {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 368px;
+    height: 368px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--primary-color), transparent 76%);
+    pointer-events: none;
+    z-index: 0;
+
+    @include respond(xl) {
+      width: 300px;
+      height: 300px;
+    }
+
+    @include respond(sm) {
+      width: 250px;
+      height: 250px;
+    }
+  }
+
+  &__circle-inner {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 304px;
+    height: 304px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--primary-color), transparent 56%);
+    pointer-events: none;
+    z-index: 0;
+
+    @include respond(xl) {
+      width: 248px;
+      height: 248px;
+      top: 50px;
+    }
+
+    @include respond(sm) {
+      width: 204px;
+      height: 204px;
+      top: 47px;
+    }
+  }
+
+  &__person {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &__steps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 165px;
+    padding: 28px 24px 28px 30px;
+    background-color: color-mix(in srgb, var(--gradient-color), var(--title-color) 85%);
+    border-top: 1px solid var(--primary-color);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    transition: background-color 0.3s ease;
+
+    &:last-child {
+      border-bottom: 1px solid var(--primary-color);
+    }
+
+    &--active,
+    &:hover {
+      background-color: color-mix(in srgb, var(--primary-color), var(--title-color) 60%);
+    }
+
+    @include respond(sm) {
+      min-height: 0;
+      padding: 22px 18px;
+      gap: 16px;
+    }
+  }
+
+  &__step-icon-wrap {
+    @include flex-center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    border: 2px solid var(--white-color);
+    flex-shrink: 0;
+
+    @include respond(sm) {
+      width: 52px;
+      height: 52px;
+    }
+  }
+
+  &__step-icon {
+    display: block;
+  }
+
+  &__step-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__step-title {
+    font-family: var(--heading-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    text-transform: capitalize;
+    color: var(--white-color);
+    margin: 0 0 8px;
+
+    @include respond(sm) {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+
+  &__step-desc {
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--white-color);
+    margin: 0;
+  }
+
+  &__form-band {
+    background-color: var(--white-color);
+    padding: 1px 0 0;
+  }
+
+  &__appointment {
+    position: relative;
+    z-index: 3;
+    margin-top: -125px;
+    background-color: color-mix(in srgb, var(--gradient-color), var(--title-color) 85%);
+    border-left: 6px solid var(--primary-color);
+    border-right: 6px solid var(--primary-color);
+    border-radius: 30px;
+    padding: 60px 78px;
+
+    @include respond(xl) {
+      padding: 48px 40px;
+    }
+
+    @include respond(lg) {
+      margin-top: -90px;
+      padding: 36px 28px;
+    }
+
+    @include respond(md) {
+      margin-top: -70px;
+      padding: 28px 20px;
+      border-radius: 20px;
+    }
+  }
+
+  &__form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 21px;
+
+    @include respond(lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__input,
+  &__select {
+    width: 100%;
+    height: 60px;
+    padding: 0 48px 0 30px;
+    border-radius: 30px;
+    border: 1px solid transparent;
+    background-color: var(--white-color);
+    font-family: var(--body-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--title-color);
+    outline: none;
+    transition: border-color 0.25s ease;
+
+    &::placeholder {
+      color: var(--body-color);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--primary-color);
+    }
+  }
+
+  &__select {
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    color: var(--body-color);
+  }
+
+  &__field-icon {
+    position: absolute;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-style: normal;
+    color: var(--body-color);
+    pointer-events: none;
+  }
+
+  &__submit {
+    @include flex-center;
+    width: 100%;
+    height: 60px;
+    padding: 0 24px;
+    border-radius: 30px;
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    font-family: var(--heading-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.3s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: var(--dark-bg-color);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
