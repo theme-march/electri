@@ -299,12 +299,59 @@
     transition: transform 0.3s ease;
   }
 
+  &__fa-icon {
+    position: relative;
+    z-index: 1;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 1;
+    margin-left: 3px;
+    color: inherit;
+    transition: transform 0.3s ease;
+  }
+
   &:hover {
     background-color: var(--title-color);
     transform: scale(1.04);
 
     .play-btn__icon {
       transform: scale(1.08);
+    }
+  }
+
+  &--white {
+    width: 100px;
+    height: 100px;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+
+    @include respond(md) {
+      width: 80px;
+      height: 80px;
+    }
+
+    @include respond(sm) {
+      width: 64px;
+      height: 64px;
+    }
+
+    .play-btn__halo {
+      background-color: color-mix(in srgb, var(--white-color), transparent 75%);
+    }
+
+    .play-btn__ripple {
+      border-color: color-mix(in srgb, var(--white-color), transparent 35%);
+      background-color: color-mix(in srgb, var(--white-color), transparent 78%);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+
+      .play-btn__fa-icon {
+        transform: scale(1.08);
+      }
     }
   }
 }

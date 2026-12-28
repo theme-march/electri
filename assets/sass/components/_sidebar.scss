@@ -235,4 +235,115 @@
       transform: none;
     }
   }
+
+  &__posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  &__post-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  &__post-thumb {
+    display: block;
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  &__post-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  &__post-thumb:hover &__post-img {
+    transform: scale(1.06);
+  }
+
+  &__post-content {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__post-title {
+    font-family: var(--heading-font-family);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    text-transform: capitalize;
+    color: var(--dark-bg-color);
+    margin: 0;
+  }
+
+  &__post-link {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    @include transition;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--primary-color);
+    }
+  }
+
+  &__post-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--body-font-family);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--body-color);
+  }
+
+  &__post-date-icon {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 18px;
+    background-color: var(--white-color);
+    font-family: var(--body-font-family);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+    color: var(--body-color);
+    @include transition;
+
+    &:hover,
+    &:focus-visible,
+    &--active {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+    }
+  }
 }
