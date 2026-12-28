@@ -99,6 +99,7 @@
   function initScripts() {
     serviceSolarTabs();
     serviceDetailsFaq();
+    faqPageAccordion();
     testimonialSolarSlider();
     pricingSolarTabs();
     topbarLanguageDropdown();
@@ -3071,6 +3072,33 @@
         $trigger.attr("aria-expanded", "true");
         if (targetId) {
           $accordion.find("#" + targetId).removeAttr("hidden");
+        }
+      }
+    });
+  }
+
+  function faqPageAccordion() {
+    var $section = $(".faq-page");
+    if ($section.length === 0) {
+      return;
+    }
+
+    $document.on("click", ".faq-page__trigger", function () {
+      var $trigger = $(this);
+      var $item = $trigger.closest(".faq-page__item");
+      var $col = $item.closest(".faq-page__col");
+      var targetId = $trigger.attr("aria-controls");
+      var isOpen = $trigger.attr("aria-expanded") === "true";
+
+      $col.find(".faq-page__item").removeClass("is-active");
+      $col.find(".faq-page__trigger").attr("aria-expanded", "false");
+      $col.find(".faq-page__panel").attr("hidden", true);
+
+      if (!isOpen) {
+        $item.addClass("is-active");
+        $trigger.attr("aria-expanded", "true");
+        if (targetId) {
+          $col.find("#" + targetId).removeAttr("hidden");
         }
       }
     });
