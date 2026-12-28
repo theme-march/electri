@@ -253,4 +253,57 @@
     background-color: var(--primary-color);
     transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
+  &--page {
+    background-color: var(--body-bg-color);
+    padding: 120px 0;
+
+    @include respond(xl) {
+      padding: 100px 0;
+    }
+
+    @include respond(lg) {
+      padding: 90px 0;
+    }
+
+    @include respond(md) {
+      padding: 70px 0;
+    }
+
+    @include respond(sm) {
+      padding: 60px 0;
+    }
+
+    .service-home__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+
+      @include respond(xl) {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        overflow: visible;
+        padding-bottom: 0;
+      }
+
+      @include respond(lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @include respond(md) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .service-home__card {
+      @include respond(xl) {
+        flex: initial;
+      }
+    }
+
+    .service-home__card-body {
+      box-shadow: 0 10px 30px
+        color-mix(in srgb, var(--title-color) 6%, transparent);
+    }
+  }
 }

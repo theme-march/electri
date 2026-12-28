@@ -7195,6 +7195,61 @@ kbd {
   background-color: var(--primary-color);
   transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.service-home--page {
+  background-color: var(--body-bg-color);
+  padding: 120px 0;
+}
+@media (max-width: 1200px) {
+  .service-home--page {
+    padding: 100px 0;
+  }
+}
+@media (max-width: 992px) {
+  .service-home--page {
+    padding: 90px 0;
+  }
+}
+@media (max-width: 768px) {
+  .service-home--page {
+    padding: 70px 0;
+  }
+}
+@media (max-width: 576px) {
+  .service-home--page {
+    padding: 60px 0;
+  }
+}
+.service-home--page .service-home__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+@media (max-width: 1200px) {
+  .service-home--page .service-home__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 992px) {
+  .service-home--page .service-home__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .service-home--page .service-home__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1200px) {
+  .service-home--page .service-home__card {
+    flex: initial;
+  }
+}
+.service-home--page .service-home__card-body {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--title-color) 6%, transparent);
+}
 
 /*--------------------------------------------------------------
   Service Residential Section
