@@ -116,6 +116,25 @@
       padding: 13px 20px;
     }
   }
+
+  &--block {
+    width: 100%;
+    height: 56px;
+    padding: 14px 24px;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  &--dark {
+    background-color: var(--title-color);
+    color: var(--white-color);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--primary-color);
+      color: var(--white-color);
+    }
+  }
 }
 
 .read-more-btn {
