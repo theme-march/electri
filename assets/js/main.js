@@ -97,6 +97,7 @@
   }
 
   function initScripts() {
+    chooseUsEmergencyTabs();
     serviceSolarTabs();
     serviceDetailsFaq();
     faqPageAccordion();
@@ -3130,6 +3131,101 @@
 
       $slides.removeClass("is-active").attr("aria-hidden", "true");
       $slides.eq(nextIndex).addClass("is-active").attr("aria-hidden", "false");
+    });
+  }
+
+  function chooseUsEmergencyTabs() {
+    var $section = $(".choose-us-emergency");
+    if ($section.length === 0) {
+      return;
+    }
+
+    function activateStep($container, $step) {
+      var stepId = $step.attr("data-step");
+      if (!stepId) {
+        return;
+      }
+
+      $container
+        .find(".choose-us-emergency__step")
+        .removeClass("choose-us-emergency__step--active")
+        .attr({ "aria-selected": "false", tabindex: "-1" });
+      $step
+        .addClass("choose-us-emergency__step--active")
+        .attr({ "aria-selected": "true", tabindex: "0" });
+
+      $container
+        .find(".choose-us-emergency__intro-panel")
+        .removeClass("choose-us-emergency__intro-panel--active")
+        .attr("hidden", true);
+      $container
+        .find('.choose-us-emergency__intro-panel[data-step="' + stepId + '"]')
+        .addClass("choose-us-emergency__intro-panel--active")
+        .removeAttr("hidden");
+
+      $container
+        .find(".choose-us-emergency__person")
+        .removeClass("choose-us-emergency__person--active")
+        .attr("aria-hidden", "true");
+      $container
+        .find('.choose-us-emergency__person[data-step="' + stepId + '"]')
+        .addClass("choose-us-emergency__person--active")
+        .attr("aria-hidden", "false");
+    }
+
+    $document.on("click", ".choose-us-emergency__step", function () {
+      var $step = $(this);
+      var $container = $step.closest(".choose-us-emergency");
+      activateStep($container, $step);
+    });
+
+    $document.on("keydown", ".choose-us-emergency__step", function (e) {
+      var key = e.key;
+      if (
+        key !== "ArrowUp" &&
+        key !== "ArrowDown" &&
+        key !== "ArrowRight" &&
+        key !== "ArrowLeft" &&
+        key !== "Home" &&
+        key !== "End" &&
+        key !== "Enter" &&
+        key !== " "
+      ) {
+        return;
+      }
+
+      var $step = $(this);
+      var $container = $step.closest(".choose-us-emergency");
+
+      if (key === "Enter" || key === " ") {
+        e.preventDefault();
+        activateStep($container, $step);
+        return;
+      }
+
+      var $steps = $container.find(".choose-us-emergency__step");
+      var total = $steps.length;
+      if (total === 0) {
+        return;
+      }
+
+      var currentIndex = $steps.index($step);
+      var nextIndex = currentIndex;
+
+      if (key === "ArrowDown" || key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % total;
+      } else if (key === "ArrowUp" || key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + total) % total;
+      } else if (key === "Home") {
+        nextIndex = 0;
+      } else if (key === "End") {
+        nextIndex = total - 1;
+      }
+
+      e.preventDefault();
+      var $nextStep = $steps.eq(nextIndex);
+      activateStep($container, $nextStep);
+      $nextStep.trigger("focus");
     });
   }
 })(jQuery);
