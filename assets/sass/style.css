@@ -7270,18 +7270,7 @@ kbd {
   About Solar Section
 ----------------------------------------------------------------*/
 .about-solar {
-  padding: 120px 0;
   background-color: var(--white-color);
-}
-@media (max-width: 992px) {
-  .about-solar {
-    padding: 90px 0;
-  }
-}
-@media (max-width: 768px) {
-  .about-solar {
-    padding: 70px 0;
-  }
 }
 .about-solar__top {
   display: grid;
@@ -7310,7 +7299,7 @@ kbd {
   text-transform: uppercase;
   color: var(--title-color);
   max-width: 849px;
-  margin: 0 0 28px;
+  margin: 0 0 20px;
 }
 @media (max-width: 1200px) {
   .about-solar__title {
@@ -7322,7 +7311,7 @@ kbd {
   .about-solar__title {
     font-size: 32px;
     line-height: 40px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
   }
 }
 @media (max-width: 576px) {
@@ -7338,11 +7327,11 @@ kbd {
   line-height: 26px;
   color: var(--body-color);
   max-width: 870px;
-  margin: 0 0 36px;
+  margin: 0 0 30px;
 }
 @media (max-width: 768px) {
   .about-solar__desc {
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 }
 .about-solar__actions {
@@ -8468,18 +8457,7 @@ kbd {
 .service-solar {
   position: relative;
   overflow: hidden;
-  padding: 120px 0;
   background-color: var(--title-color);
-}
-@media (max-width: 992px) {
-  .service-solar {
-    padding: 90px 0;
-  }
-}
-@media (max-width: 768px) {
-  .service-solar {
-    padding: 70px 0;
-  }
 }
 .service-solar__video {
   position: absolute;
@@ -8504,7 +8482,7 @@ kbd {
 }
 .service-solar__header {
   max-width: 796px;
-  margin: 0 auto 40px;
+  margin: 0 auto 35px;
 }
 @media (max-width: 768px) {
   .service-solar__header {

@@ -4,16 +4,7 @@
 @use "../abstracts" as *;
 
 .about-solar {
-  padding: 120px 0;
   background-color: var(--white-color);
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__top {
     display: grid;
@@ -41,7 +32,7 @@
     text-transform: uppercase;
     color: var(--title-color);
     max-width: 849px;
-    margin: 0 0 28px;
+    margin: 0 0 20px;
 
     @include respond(xl) {
       font-size: 38px;
@@ -51,7 +42,7 @@
     @include respond(md) {
       font-size: 32px;
       line-height: 40px;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
 
     @include respond(sm) {
@@ -67,10 +58,10 @@
     line-height: 26px;
     color: var(--body-color);
     max-width: 870px;
-    margin: 0 0 36px;
+    margin: 0 0 30px;
 
     @include respond(md) {
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
   }
 
