@@ -7,12 +7,6 @@
   position: relative;
   overflow: hidden;
   background-color: var(--smoke-bg-color);
-  background-image: linear-gradient(
-    225deg,
-    color-mix(in srgb, var(--gradient-color), transparent 92%) 0%,
-    color-mix(in srgb, var(--primary-color), transparent 93%) 50%,
-    color-mix(in srgb, var(--theme-color-one), transparent 93%) 100%
-  );
   padding: 164px 0 80px;
 
   @include respond(xl) {
@@ -23,7 +17,19 @@
     padding: 120px 0 60px;
   }
 
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   &__content {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -37,12 +43,12 @@
     padding: 8px 20px;
     border-left: 1px solid var(--white-color);
     border-right: 1px solid var(--white-color);
-    margin-bottom: 30px;
+    margin-bottom: 15px;
 
     @include respond(sm) {
       gap: 10px;
       padding: 6px 14px;
-      margin-bottom: 22px;
+      margin-bottom: 10px;
     }
   }
 
@@ -93,7 +99,7 @@
     text-transform: uppercase;
     color: var(--title-color);
     max-width: 942px;
-    margin: 0 0 24px;
+    margin: 0 0 10px;
 
     @include respond(xl) {
       font-size: 58px;
@@ -134,18 +140,16 @@
   }
 
   &__slider {
+    position: relative;
+    z-index: 1;
     width: 100%;
     overflow: hidden;
-    margin-top: 64px;
+    margin-top: 80px;
 
     @include respond(md) {
-      margin-top: 48px;
+      margin-top: 60px;
     }
-
-    @include respond(sm) {
-      margin-top: 36px;
-    }
-
+    
     &:hover .hero-commercial__slider-track {
       animation-play-state: paused;
     }
@@ -202,6 +206,8 @@
   }
 
   &__clients {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;

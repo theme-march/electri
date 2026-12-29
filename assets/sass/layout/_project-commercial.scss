@@ -5,19 +5,10 @@
 
 .project-commercial {
   background-color: var(--smoke-bg-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__header {
     display: grid;
-    grid-template-columns: minmax(0, 298px) minmax(0, 666px) auto;
+    grid-template-columns: minmax(0, 180px) minmax(0, 780px) auto;
     align-items: start;
     justify-content: space-between;
     gap: 24px;
@@ -215,7 +206,7 @@
     line-height: 46px;
     text-transform: capitalize;
     color: var(--title-color);
-    margin: 0 0 24px;
+    margin: 0 0 15px;
     max-width: 460px;
 
     @include respond(xl) {

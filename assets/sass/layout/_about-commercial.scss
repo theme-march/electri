@@ -5,15 +5,6 @@
 
 .about-commercial {
   background-color: var(--body-bg-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__top {
     display: grid;
@@ -219,7 +210,6 @@
       .about-commercial__card-desc {
         max-height: 90px;
         opacity: 1;
-        margin-top: 8px;
       }
     }
 
@@ -272,7 +262,7 @@
     max-width: 115px;
     font-family: var(--body-font-family);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 21px;
     text-transform: uppercase;
     color: var(--body-color);
@@ -339,7 +329,7 @@
     overflow: hidden;
     font-family: var(--body-font-family);
     font-size: 18px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 26px;
     color: var(--white-color);
     max-width: 317px;

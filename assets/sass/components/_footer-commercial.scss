@@ -16,7 +16,7 @@
     font-family: var(--heading-font-family);
     font-size: clamp(64px, 15.6vw, 300px);
     font-weight: 700;
-    line-height: 0.85;
+    line-height: 0.75;
     text-transform: uppercase;
     letter-spacing: 0.02em;
     background: linear-gradient(
@@ -99,7 +99,6 @@
     color: var(--white-color);
     transition: background-color 0.3s ease, color 0.3s ease;
 
-    &--active,
     &:hover,
     &:focus-visible {
       background-color: var(--primary-color);
@@ -149,7 +148,6 @@
     color: var(--white-color);
     transition: color 0.3s ease;
 
-    &--active,
     &:hover,
     &:focus-visible {
       color: var(--primary-color);
@@ -180,6 +178,21 @@
     display: flex;
     align-items: center;
     gap: 16px;
+
+    &:hover,
+    &:focus-within {
+      .footer-commercial__contact-icon-box {
+        background-color: var(--primary-color);
+      }
+
+      .footer-commercial__contact-icon {
+        filter: brightness(0) invert(1);
+      }
+
+      .footer-commercial__contact-label {
+        color: var(--primary-color);
+      }
+    }
   }
 
   &__contact-icon-box {
@@ -189,8 +202,9 @@
     border-radius: 10px;
     background-color: var(--white-color);
     flex-shrink: 0;
+    transition: background-color 0.3s ease;
 
-    &--primary {
+    &:hover {
       background-color: var(--primary-color);
 
       .footer-commercial__contact-icon {
@@ -201,6 +215,7 @@
 
   &__contact-icon {
     display: block;
+    transition: filter 0.3s ease;
   }
 
   &__contact-label {
@@ -211,10 +226,7 @@
     line-height: 22px;
     color: var(--white-color);
     margin-bottom: 2px;
-
-    &--primary {
-      color: var(--primary-color);
-    }
+    transition: color 0.3s ease;
   }
 
   &__contact-value {
