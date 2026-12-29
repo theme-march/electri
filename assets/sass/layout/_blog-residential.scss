@@ -5,15 +5,6 @@
 
 .blog-residential {
   background-color: var(--smoke-bg-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__header {
     margin-bottom: 50px;

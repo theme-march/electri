@@ -5,15 +5,6 @@
 
 .team-residential {
   background-color: var(--white-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__header {
     display: flex;
@@ -36,18 +27,26 @@
 
   &__board {
     position: relative;
-    border: 2px solid color-mix(in srgb, var(--border-color), transparent 55%);
+    border: 2px solid transparent;
     border-bottom: none;
     border-radius: 20px 20px 0 0;
-    padding: 50px 28px 0;
+    background:
+      linear-gradient(var(--white-color), var(--white-color)) padding-box,
+      linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--border-color), transparent 55%) 0%,
+          transparent 100%
+        )
+        border-box;
+    padding: 35px 25px 0;
     overflow: hidden;
 
     @include respond(xl) {
-      padding: 40px 22px 0;
+      padding: 20px 20px 0;
     }
 
     @include respond(lg) {
-      border-bottom: 2px solid color-mix(in srgb, var(--border-color), transparent 55%);
+      border-bottom: 2px solid transparent;
       border-radius: 20px;
       padding: 40px 24px 30px;
     }
@@ -59,11 +58,11 @@
 
   &__watermark {
     position: absolute;
-    top: 40px;
+    top: 15px;
     left: 50%;
     transform: translateX(-50%);
     font-family: var(--heading-font-family);
-    font-size: 169px;
+    font-size: 170px;
     font-weight: 700;
     line-height: 1;
     text-transform: capitalize;
@@ -71,11 +70,7 @@
     pointer-events: none;
     user-select: none;
     z-index: 0;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--title-color), transparent 90%) 0%,
-      color-mix(in srgb, var(--title-color), transparent 97%) 100%
-    );
+    background: linear-gradient(180deg, color-mix(in srgb, var(--title-color), transparent 90%) 0%, color-mix(in srgb, var(--title-color), transparent 100%) 80%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -113,60 +108,9 @@
     gap: 19px;
     align-items: start;
 
-    &:has(.team-residential__card:not(.team-residential__card--active):hover)
-      .team-residential__card--active,
-    &:has(.team-residential__card:not(.team-residential__card--active):focus-within)
-      .team-residential__card--active {
-      .team-residential__media {
-        transform: translateY(138px);
-      }
-
-      .team-residential__overlay,
-      .team-residential__info {
-        opacity: 0;
-      }
-
-      .team-residential__socials {
-        opacity: 0;
-        transform: translateY(12px);
-        pointer-events: none;
-      }
-    }
-
-    @include respond(xl) {
-      &:has(.team-residential__card:not(.team-residential__card--active):hover)
-        .team-residential__card--active,
-      &:has(.team-residential__card:not(.team-residential__card--active):focus-within)
-        .team-residential__card--active {
-        .team-residential__media {
-          transform: translateY(110px);
-        }
-      }
-    }
-
     @include respond(lg) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
-
-      &:has(.team-residential__card:not(.team-residential__card--active):hover)
-        .team-residential__card--active,
-      &:has(.team-residential__card:not(.team-residential__card--active):focus-within)
-        .team-residential__card--active {
-        .team-residential__media {
-          transform: translateY(0);
-        }
-
-        .team-residential__overlay,
-        .team-residential__info {
-          opacity: 1;
-        }
-
-        .team-residential__socials {
-          opacity: 1;
-          transform: translateY(0);
-          pointer-events: auto;
-        }
-      }
     }
 
     @include respond(sm) {
@@ -182,7 +126,6 @@
     flex-direction: column;
     align-items: center;
 
-    &--active,
     &:hover,
     &:focus-within {
       .team-residential__media {
@@ -351,7 +294,6 @@
       background-color 0.3s ease,
       color 0.3s ease;
 
-    &--active,
     &:hover,
     &:focus-visible {
       background-color: var(--primary-color);

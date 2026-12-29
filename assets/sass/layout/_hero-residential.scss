@@ -33,19 +33,14 @@
 
   &__glow {
     position: absolute;
-    top: 8%;
-    right: 8%;
-    width: 720px;
-    height: 720px;
+    top: 0%;
+    right: 7%;
+    width: 870px;
+    height: 870px;
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--primary-color), transparent 62%) 0%,
-      color-mix(in srgb, var(--primary-color), transparent 86%) 45%,
-      transparent 72%
-    );
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary-color), transparent 45%) 0%, color-mix(in srgb, var(--primary-color), transparent 75%) 45%, transparent 72%);
 
     @include respond(lg) {
       width: 500px;

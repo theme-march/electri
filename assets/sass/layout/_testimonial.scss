@@ -5,19 +5,10 @@
 
 .testimonial {
   background-color: var(--white-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__grid {
     display: grid;
-    grid-template-columns: minmax(0, 787px) minmax(0, 473px);
+    grid-template-columns: minmax(0, 780px) minmax(0, 480px);
     gap: 60px;
     align-items: start;
 

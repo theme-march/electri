@@ -5,21 +5,12 @@
 
 .project-residential {
   background-color: var(--smoke-bg-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__header {
     margin-bottom: 50px;
 
     @include respond(md) {
-      margin-bottom: 36px;
+      margin-bottom: 35px;
     }
   }
 
@@ -144,11 +135,7 @@
   &__overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      0deg,
-      var(--title-color) 0%,
-      color-mix(in srgb, var(--gradient-color), transparent 100%) 55%
-    );
+    background: linear-gradient(0deg, var(--title-color) 0%, color-mix(in srgb, var(--gradient-color), transparent 80%) 54%);
     pointer-events: none;
     z-index: 1;
   }

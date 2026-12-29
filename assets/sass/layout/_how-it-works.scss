@@ -5,15 +5,6 @@
 
 .how-it-works {
   background-color: var(--white-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__inner {
     max-width: 1652px;
@@ -211,6 +202,7 @@
   &__star-icon {
     display: block;
     flex-shrink: 0;
+    width: 22px;
   }
 
   &__highlight-text {

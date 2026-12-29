@@ -6,16 +6,7 @@
 .testimonial-home {
   position: relative;
   overflow: hidden;
-  padding: 118px 0 112px;
   background-color: var(--smoke-bg-color);
-
-  @include respond(lg) {
-    padding: 96px 0;
-  }
-
-  @include respond(md) {
-    padding: 72px 0;
-  }
 
   &__bg {
     position: absolute;
@@ -144,8 +135,8 @@
 
   &__ring-text {
     font-family: var(--heading-font-family);
-    font-size: 11.2px;
-    font-weight: 600;
+    font-size: 15.7px;
+    font-weight: 500;
     letter-spacing: 0.45px;
     fill: var(--primary-color);
   }
