@@ -307,4 +307,113 @@
       margin: 0;
     }
   }
+
+  &--split {
+    min-height: 577px;
+    background-color: var(--smoke-bg-color);
+
+    @include respond(xl) {
+      min-height: 500px;
+    }
+
+    @include respond(lg) {
+      min-height: 440px;
+    }
+
+    @include respond(md) {
+      min-height: 380px;
+    }
+
+    @include respond(sm) {
+      min-height: 320px;
+    }
+
+    .common-banner__bg-img {
+      object-position: right center;
+    }
+
+    .common-banner__overlay {
+      background: linear-gradient(
+        90deg,
+        var(--smoke-bg-color) 0%,
+        var(--smoke-bg-color) 39%,
+        transparent 66%
+      );
+
+      @include respond(lg) {
+        background: linear-gradient(
+          90deg,
+          var(--smoke-bg-color) 0%,
+          var(--smoke-bg-color) 48%,
+          transparent 75%
+        );
+      }
+
+      @include respond(md) {
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--smoke-bg-color) 90%, transparent) 0%,
+          color-mix(in srgb, var(--smoke-bg-color) 65%, transparent) 100%
+        );
+      }
+    }
+
+    .common-banner__container {
+      max-width: 1700px;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 18px;
+      padding: 180px 20px 120px;
+
+      @include respond(xl) {
+        padding: 150px 20px 95px;
+      }
+
+      @include respond(lg) {
+        padding: 135px 20px 80px;
+      }
+
+      @include respond(md) {
+        padding: 120px 15px 65px;
+        gap: 14px;
+      }
+
+      @include respond(sm) {
+        padding: 105px 15px 55px;
+        gap: 12px;
+      }
+    }
+
+    .common-banner__nav {
+      min-width: 0;
+      min-height: 0;
+      padding: 0;
+      border-radius: 0;
+      background-color: transparent;
+    }
+
+    .common-banner__link {
+      color: var(--title-color);
+      font-weight: 500;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--primary-color);
+      }
+    }
+
+    .common-banner__sep,
+    .common-banner__current {
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+
+    .common-banner__title {
+      max-width: 656px;
+      font-family: var(--space-grotesk-font-family);
+      font-weight: 700;
+      color: var(--title-color);
+      margin: 0;
+    }
+  }
 }
