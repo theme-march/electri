@@ -1,16 +1,7 @@
 @use "../abstracts" as *;
 
 .blog-emergency {
-  padding: 120px 0;
   background-color: var(--white-color);
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__heading-wrap {
     margin-bottom: 50px;
@@ -47,23 +38,6 @@
         transform: scale(1.05);
       }
 
-      .blog-emergency__date,
-      .blog-emergency__share-btn {
-        background-color: var(--primary-color);
-      }
-
-      .pill-arrow-btn--dark {
-        background-color: var(--primary-color);
-        color: var(--white-color);
-
-        .pill-arrow-btn__icon-wrap {
-          background-color: var(--white-color);
-          color: var(--primary-color);
-        }
-      }
-    }
-
-    &--active {
       .blog-emergency__date,
       .blog-emergency__share-btn {
         background-color: var(--primary-color);

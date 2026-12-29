@@ -5,15 +5,6 @@
 
 .team-emergency {
   background-color: var(--white-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__head {
     margin-bottom: 50px;
@@ -47,13 +38,6 @@
         transform: scale(1.05);
       }
 
-      .team-emergency__info,
-      .team-emergency__share-btn {
-        background-color: var(--title-color);
-      }
-    }
-
-    &--active {
       .team-emergency__info,
       .team-emergency__share-btn {
         background-color: var(--title-color);
