@@ -1,0 +1,94 @@
+/*--------------------------------------------------------------
+  Error Page
+----------------------------------------------------------------*/
+@use "../abstracts" as *;
+
+.error-page {
+  padding: 120px 0;
+  background-color: var(--white-color);
+
+  @include respond(lg) {
+    padding: 90px 0;
+  }
+
+  @include respond(md) {
+    padding: 70px 0;
+  }
+
+  @include respond(sm) {
+    padding: 60px 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__media {
+    width: 100%;
+    max-width: 971px;
+    margin-bottom: 113px;
+
+    @include respond(lg) {
+      margin-bottom: 72px;
+    }
+
+    @include respond(md) {
+      margin-bottom: 52px;
+    }
+
+    @include respond(sm) {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__title {
+    font-family: var(--heading-font-family);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 46px;
+    text-transform: capitalize;
+    color: var(--title-color);
+    margin-bottom: 16px;
+
+    @include respond(md) {
+      font-size: 30px;
+      line-height: 38px;
+    }
+
+    @include respond(sm) {
+      font-size: 26px;
+      line-height: 34px;
+    }
+  }
+
+  &__desc {
+    max-width: 642px;
+    font-family: var(--body-font-family);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 30px;
+    text-transform: capitalize;
+    color: var(--body-color);
+    margin-bottom: 34px;
+
+    @include respond(md) {
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    @include respond(sm) {
+      font-size: 15px;
+      line-height: 24px;
+      margin-bottom: 26px;
+    }
+  }
+}
