@@ -47,12 +47,7 @@
     inset: 0;
     pointer-events: none;
     z-index: 1;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--dark-bg-color) 75%, transparent) 0%,
-      color-mix(in srgb, var(--dark-bg-color) 35%, transparent) 50%,
-      color-mix(in srgb, var(--black-color) 10%, transparent) 100%
-    );
+    background: linear-gradient(90deg, color-mix(in srgb, var(--dark-bg-color) 75%, transparent) 0%, color-mix(in srgb, var(--dark-bg-color) 0%, transparent) 50%, color-mix(in srgb, var(--black-color) 10%, transparent) 100%);
   }
 
   &__container {
@@ -61,7 +56,7 @@
     width: 100%;
     max-width: 1620px;
     margin: 0 auto;
-    padding: 140px 15px 110px;
+    padding: 180px 15px 100px;
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
@@ -81,7 +76,7 @@
   }
 
   &__title {
-    max-width: 805px;
+    max-width: 790px;
     font-family: var(--heading-font-family);
     font-size: 50px;
     font-weight: 600;
@@ -113,7 +108,7 @@
   &__breadcrumb {
     position: absolute;
     bottom: 0;
-    right: 185px;
+    right: 130px;
     background-color: var(--white-color);
     border-radius: 6px 6px 0 0;
     padding: 20px 20px 0;
@@ -178,7 +173,7 @@
   &__current {
     font-family: var(--heading-font-family);
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 26px;
     text-transform: uppercase;
     color: var(--white-color);
@@ -363,7 +358,7 @@
       align-items: flex-start;
       justify-content: center;
       gap: 18px;
-      padding: 180px 20px 120px;
+      padding: 200px 20px 100px;
 
       @include respond(xl) {
         padding: 150px 20px 95px;

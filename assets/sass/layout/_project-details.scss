@@ -5,23 +5,6 @@
 
 .project-details {
   background-color: var(--body-bg-color);
-  padding: 120px 0;
-
-  @include respond(xl) {
-    padding: 100px 0;
-  }
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
-
-  @include respond(sm) {
-    padding: 60px 0;
-  }
 
   &__overview {
     display: grid;
@@ -86,7 +69,7 @@
   &__info-title {
     font-family: var(--heading-font-family);
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 34px;
     color: var(--title-color);
     margin: 0;
@@ -138,7 +121,7 @@
   &__meta-value {
     font-family: var(--heading-font-family);
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 28px;
     color: var(--title-color);
     margin: 0;
@@ -290,10 +273,6 @@
       .project-details__nav-arrow {
         background-color: var(--primary-color);
       }
-
-      .project-details__nav-arrow--next {
-        background-color: var(--title-color);
-      }
     }
 
     &--next {
@@ -317,10 +296,6 @@
     @include respond(sm) {
       width: 50px;
       height: 50px;
-    }
-
-    &--next {
-      background-color: var(--primary-color);
     }
   }
 

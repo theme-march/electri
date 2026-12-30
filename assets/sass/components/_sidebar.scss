@@ -60,7 +60,7 @@
     padding: 0 18px;
     font-family: var(--body-font-family);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 24px;
     color: var(--title-color);
 
@@ -128,8 +128,7 @@
     @include transition;
 
     &:hover,
-    &:focus-visible,
-    &--active {
+    &:focus-visible {
       color: var(--primary-color);
 
       .sidebar__link-icon,
@@ -340,8 +339,7 @@
     @include transition;
 
     &:hover,
-    &:focus-visible,
-    &--active {
+    &:focus-visible {
       background-color: var(--primary-color);
       color: var(--white-color);
     }

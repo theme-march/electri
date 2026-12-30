@@ -4,20 +4,7 @@
 @use "../abstracts" as *;
 
 .error-page {
-  padding: 120px 0;
   background-color: var(--white-color);
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
-
-  @include respond(sm) {
-    padding: 60px 0;
-  }
 
   &__content {
     display: flex;

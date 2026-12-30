@@ -253,25 +253,12 @@
     transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+/*--------------------------------------------------------------
+  Service page
+----------------------------------------------------------------*/
+
   &--page {
     background-color: var(--body-bg-color);
-    padding: 120px 0;
-
-    @include respond(xl) {
-      padding: 100px 0;
-    }
-
-    @include respond(lg) {
-      padding: 90px 0;
-    }
-
-    @include respond(md) {
-      padding: 70px 0;
-    }
-
-    @include respond(sm) {
-      padding: 60px 0;
-    }
 
     .service-home__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -4,20 +4,7 @@
 @use "../abstracts" as *;
 
 .contact-page {
-  padding: 120px 0;
   background-color: var(--white-color);
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
-
-  @include respond(sm) {
-    padding: 60px 0;
-  }
 
   &__grid {
     display: grid;
@@ -94,10 +81,7 @@
     &:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 35px color-mix(in srgb, var(--black-color), transparent 91%);
-    }
 
-    &:hover,
-    &--active {
       .contact-page__card-icon-box {
         background-color: var(--primary-color);
       }
@@ -193,7 +177,6 @@
       background-color 0.3s ease,
       color 0.3s ease;
 
-    &--active,
     &:hover,
     &:focus-visible {
       background-color: var(--primary-color);

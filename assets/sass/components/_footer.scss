@@ -91,7 +91,7 @@
   gap: 10px;
   font-family: var(--body-font-family);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 26px;
   color: var(--white-color);
   transition: color 0.3s ease;
@@ -1018,8 +1018,8 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 290px);
-    gap: 48px;
+    grid-template-columns:minmax(0, 400px) minmax(0, 0.9fr) minmax(0, 0.7fr) minmax(0, 270px);
+    gap: 50px;
 
     @include respond(xl) {
       gap: 32px;
@@ -1050,11 +1050,10 @@
   &__about-text {
     font-family: var(--body-font-family);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 26px;
     color: var(--white-color);
     margin: 0 0 28px;
-    max-width: 306px;
   }
 
   &__socials {
@@ -1151,7 +1150,7 @@
     display: block;
     font-family: var(--heading-font-family);
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 24px;
     color: var(--white-color);
     transition: color 0.3s ease;
