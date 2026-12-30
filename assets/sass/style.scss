@@ -20,10 +20,10 @@
 | 12. Common Banner Component
 | 13. Sidebar
 | 14. Header
+| 15. Footer
 
 
-|......................................................................
-*/
+|.................................................................*/
 
 // @use "abstracts" as *;
 
@@ -41,11 +41,7 @@
 @use "components/sidebar"; 
 @use "components/header"; 
 @use "components/nav-sidebar"; 
-@use "components/footer-home"; 
-@use "components/footer-residential";
-@use "components/footer-commercial";
-@use "components/footer-emergency";
-@use "components/footer-solar";
+@use "components/footer";
 
 @use "layout/hero";
 @use "layout/hero-residential";

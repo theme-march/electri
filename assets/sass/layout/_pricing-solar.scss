@@ -6,15 +6,6 @@
 .pricing-solar {
   position: relative;
   overflow: hidden;
-  padding: 120px 0 112px;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__bg {
     position: absolute;
@@ -40,7 +31,7 @@
   }
 
   &__header {
-    margin-bottom: 40px;
+    margin-bottom: 50px;
 
     @include respond(sm) {
       margin-bottom: 32px;
@@ -125,7 +116,7 @@
     margin-top: 14px;
     font-family: var(--heading-font-family);
     font-size: 30px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 36px;
     text-transform: uppercase;
     color: var(--white-color);
@@ -145,7 +136,7 @@
     margin-top: 4px;
     font-family: var(--body-font-family);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 26px;
     color: var(--white-color);
 
@@ -224,7 +215,7 @@
     margin: 0 0 28px;
     font-family: var(--heading-font-family);
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 26px;
     text-transform: uppercase;
     color: var(--white-color);
@@ -236,7 +227,7 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     flex: 1 1 auto;
   }
 
@@ -246,7 +237,7 @@
     gap: 10px;
     font-family: var(--body-font-family);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 26px;
     color: var(--white-color);
 
@@ -259,6 +250,7 @@
   &__check {
     display: block;
     flex-shrink: 0;
+    max-width: 13px;
   }
 
   &__cta {

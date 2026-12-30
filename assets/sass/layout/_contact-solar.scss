@@ -7,23 +7,6 @@
   position: relative;
   overflow: hidden;
   background-color: var(--smoke-bg-color);
-  padding: 120px 0;
-
-  @include respond(xl) {
-    padding: 100px 0;
-  }
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
-
-  @include respond(sm) {
-    padding: 60px 0;
-  }
 
   &__bg {
     position: absolute;
@@ -258,15 +241,6 @@
     &:focus-visible {
       outline: 2px solid var(--primary-color);
       outline-offset: 2px;
-    }
-
-    &--active {
-      background-color: var(--primary-color);
-
-      &:hover,
-      &:focus-visible {
-        background-color: var(--title-color);
-      }
     }
   }
 

@@ -5,15 +5,6 @@
 
 .testimonial-solar {
   background-color: var(--smoke-bg-color);
-  padding: 120px 0;
-
-  @include respond(lg) {
-    padding: 90px 0;
-  }
-
-  @include respond(md) {
-    padding: 70px 0;
-  }
 
   &__top {
     display: grid;
@@ -273,6 +264,10 @@
     &:hover {
       transform: translateY(-3px);
       box-shadow: 0 10px 30px color-mix(in srgb, var(--black-color), transparent 94%);
+
+      .testimonial-solar__brand-logo {
+        filter: brightness(0) saturate(100%) invert(43%) sepia(100%) saturate(3000%) contrast(96%);
+      }
     }
 
     @include respond(md) {
@@ -321,5 +316,6 @@
     max-width: 100%;
     height: auto;
     display: block;
+    transition: filter 0.3s ease;
   }
 }
