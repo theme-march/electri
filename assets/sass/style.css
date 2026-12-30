@@ -2345,6 +2345,13 @@ kbd {
 .site-header--light.tm-gescout_sticky .tm-munu_toggle, .site-header--light.tm-gescout_show .tm-munu_toggle {
   color: var(--white-color);
 }
+.site-header--transparent {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+.site-header--transparent .site-header__nav-link {
+  font-weight: 500;
+}
 .site-header--with-topbar {
   position: absolute;
   top: 60px;

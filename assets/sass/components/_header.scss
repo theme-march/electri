@@ -269,6 +269,16 @@
     }
   }
 
+  &--transparent {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    .site-header__nav-link {
+      font-weight: 500;
+    }
+  }
+
   &--with-topbar {
     position: absolute;
     top: 60px;
