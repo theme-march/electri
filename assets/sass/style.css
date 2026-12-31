@@ -1304,6 +1304,98 @@ kbd {
 /*--------------------------------------------------------------
   10. Scrollup
 ----------------------------------------------------------------*/
+.ak-scrollup {
+  --scroll-progress: 0;
+  --scrollup-circumference: 150.8;
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 990;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--heading-color) 22%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.85);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.ak-scrollup.ak-scrollup-show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.ak-scrollup:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--heading-color) 28%, transparent);
+}
+.ak-scrollup:hover .ak-scrollup__icon {
+  animation: ak-scrollup-arrow 0.75s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.ak-scrollup:active {
+  transform: translateY(0) scale(0.96);
+}
+.ak-scrollup:focus-visible {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 3px;
+}
+.ak-scrollup__progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.ak-scrollup__track, .ak-scrollup__bar {
+  fill: none;
+  stroke-width: 2;
+}
+.ak-scrollup__track {
+  stroke: color-mix(in srgb, var(--title-color) 25%, transparent);
+}
+.ak-scrollup__bar {
+  stroke: var(--white-color);
+  stroke-linecap: round;
+  stroke-dasharray: var(--scrollup-circumference);
+  stroke-dashoffset: calc(var(--scrollup-circumference) * (1 - var(--scroll-progress)));
+  transition: stroke-dashoffset 0.1s linear;
+}
+.ak-scrollup__icon {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 768px) {
+  .ak-scrollup {
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@keyframes ak-scrollup-arrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
 /*--------------------------------------------------------------
    11. Video Modal
 ----------------------------------------------------------------*/
@@ -12547,32 +12639,32 @@ kbd {
     padding: 32px 0 32px 24px;
   }
 }
-.pricing-home__card:hover, .pricing-home__card--featured {
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured, .pricing-home__card:hover {
   background-color: var(--primary-color);
 }
-.pricing-home__card:hover .pricing-home__card-title,
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__card-title,
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__card-desc,
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__feature, .pricing-home__card:hover .pricing-home__card-title,
 .pricing-home__card:hover .pricing-home__card-desc,
-.pricing-home__card:hover .pricing-home__feature, .pricing-home__card--featured .pricing-home__card-title,
-.pricing-home__card--featured .pricing-home__card-desc,
-.pricing-home__card--featured .pricing-home__feature {
+.pricing-home__card:hover .pricing-home__feature {
   color: var(--white-color);
 }
-.pricing-home__card:hover .pricing-home__price-box, .pricing-home__card--featured .pricing-home__price-box {
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__price-box, .pricing-home__card:hover .pricing-home__price-box {
   background-color: var(--white-color);
 }
-.pricing-home__card:hover .pricing-home__price-amount,
-.pricing-home__card:hover .pricing-home__price-period, .pricing-home__card--featured .pricing-home__price-amount,
-.pricing-home__card--featured .pricing-home__price-period {
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__price-amount,
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__price-period, .pricing-home__card:hover .pricing-home__price-amount,
+.pricing-home__card:hover .pricing-home__price-period {
   color: var(--primary-color);
 }
-.pricing-home__card:hover .pricing-home__feature-icon, .pricing-home__card--featured .pricing-home__feature-icon {
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__feature-icon, .pricing-home__card:hover .pricing-home__feature-icon {
   filter: brightness(0) invert(1);
 }
-.pricing-home__card:hover .pricing-home__btn, .pricing-home__card--featured .pricing-home__btn {
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__btn, .pricing-home__card:hover .pricing-home__btn {
   background-color: var(--white-color);
   color: var(--primary-color);
 }
-.pricing-home__card:hover .pricing-home__btn:hover, .pricing-home__card--featured .pricing-home__btn:hover {
+.pricing-home__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured .pricing-home__btn:hover, .pricing-home__card:hover .pricing-home__btn:hover {
   background-color: var(--title-color);
   color: var(--white-color);
 }

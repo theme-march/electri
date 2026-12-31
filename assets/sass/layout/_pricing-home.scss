@@ -90,38 +90,38 @@
     @include respond(sm) {
       padding: 32px 0 32px 24px;
     }
+  }
 
-    &:hover,
-    &--featured {
-      background-color: var(--primary-color);
+  &__grid:not(:has(.pricing-home__card:hover)) .pricing-home__card--featured,
+  &__card:hover {
+    background-color: var(--primary-color);
 
-      .pricing-home__card-title,
-      .pricing-home__card-desc,
-      .pricing-home__feature {
+    .pricing-home__card-title,
+    .pricing-home__card-desc,
+    .pricing-home__feature {
+      color: var(--white-color);
+    }
+
+    .pricing-home__price-box {
+      background-color: var(--white-color);
+    }
+
+    .pricing-home__price-amount,
+    .pricing-home__price-period {
+      color: var(--primary-color);
+    }
+
+    .pricing-home__feature-icon {
+      filter: brightness(0) invert(1);
+    }
+
+    .pricing-home__btn {
+      background-color: var(--white-color);
+      color: var(--primary-color);
+
+      &:hover {
+        background-color: var(--title-color);
         color: var(--white-color);
-      }
-
-      .pricing-home__price-box {
-        background-color: var(--white-color);
-      }
-
-      .pricing-home__price-amount,
-      .pricing-home__price-period {
-        color: var(--primary-color);
-      }
-
-      .pricing-home__feature-icon {
-        filter: brightness(0) invert(1);
-      }
-
-      .pricing-home__btn {
-        background-color: var(--white-color);
-        color: var(--primary-color);
-
-        &:hover {
-          background-color: var(--title-color);
-          color: var(--white-color);
-        }
       }
     }
   }

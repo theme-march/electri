@@ -29,6 +29,7 @@
 | 19. FAQ Page Accordion
 | 20. Blog Standard Slider
 | 21. Choose Us Emergency Tabs
+| 22. Scroll Up
 |--------------------------------------------------------------------------
 */
 (function ($) {
@@ -95,6 +96,7 @@
     pricingHomeToggle();
     faqHomeAccordion();
     testimonialHomeSlider();
+    scrollUp();
   }
 
   if (document.readyState === "loading") {
@@ -1632,5 +1634,47 @@
       activateStep($container, $nextStep);
       $nextStep.trigger("focus");
     });
+  }
+
+  /*--------------------------------------------------------------
+  22. Scroll Up
+  --------------------------------------------------------------*/
+  function scrollUp() {
+    var $scrollUp = $(".ak-scrollup");
+    if (!$scrollUp.length) return;
+
+    var scrollPending = false;
+    var isShown = false;
+
+    function updateScrollUp() {
+      var scrollTop = $window.scrollTop();
+      var maxScroll = Math.max(0, $document.height() - $window.height());
+      var progress =
+        maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      $scrollUp.css("--scroll-progress", progress.toFixed(4));
+      var shouldShow = scrollTop >= 300;
+      if (shouldShow !== isShown) {
+        isShown = shouldShow;
+        $scrollUp.toggleClass("ak-scrollup-show", shouldShow);
+      }
+    }
+
+    $window.on("scroll.scrollUp resize.scrollUp", function () {
+      if (scrollPending === true) return;
+      scrollPending = true;
+      requestAnimationFrame(function () {
+        updateScrollUp();
+        scrollPending = false;
+      });
+    });
+
+    $document.on("click", ".ak-scrollup", function (e) {
+      e.preventDefault();
+      $("html, body")
+        .stop(true)
+        .animate({ scrollTop: 0 }, reduceMotion === true ? 0 : 600);
+    });
+
+    updateScrollUp();
   }
 })(jQuery);
