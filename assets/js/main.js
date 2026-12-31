@@ -529,85 +529,276 @@
   --------------------------------------------------------------*/
   function serviceHomeSlider() {
     var $section = $(".service-home");
-    if (!$section.length) return;
+    if (!$section.length || $section.hasClass("service-home--page")) return;
 
     var $grid = $section.find(".service-home__grid");
     var $cards = $section.find(".service-home__card");
     var $progress = $section.find(".service-home__progress");
     var $bar = $section.find(".service-home__progress-bar");
     var total = $cards.length;
-    if (!total || !$progress.length || !$bar.length) return;
+    if (!total || !$grid.length || !$progress.length || !$bar.length) return;
 
+    var gridEl = $grid[0];
     var maxTravel = 62.4;
+    var autoDelay = 3500;
+    var slideDuration = 500;
+    var autoTimer = null;
     var scrollPending = false;
+    var isHovered = false;
+    var isFocused = false;
+    var isGridDragging = false;
+    var hasGridDragged = false;
+    var startX = 0;
+    var startScrollLeft = 0;
+    var isBarDragging = false;
+    var barDidDrag = false;
+    var barStartX = 0;
 
-    function setActiveCard(index) {
-      var clamped = Math.max(0, Math.min(total - 1, index));
-      var ratio = total > 1 ? clamped / (total - 1) : 0;
-      $cards
-        .removeClass("service-home__card--active")
-        .eq(clamped)
-        .addClass("service-home__card--active");
-      $progress.attr("aria-valuenow", clamped + 1);
+    function getMaxScroll() {
+      return Math.max(0, gridEl.scrollWidth - gridEl.clientWidth);
+    }
+
+    function getCardStep() {
+      if ($cards.length > 1) {
+        var step = $cards[1].offsetLeft - $cards[0].offsetLeft;
+        if (step > 0) return step;
+      }
+      return $cards.eq(0).outerWidth() || gridEl.clientWidth;
+    }
+
+    function syncProgress() {
+      var maxScroll = getMaxScroll();
+      var ratio =
+        maxScroll > 2
+          ? Math.max(0, Math.min(1, gridEl.scrollLeft / maxScroll))
+          : 0;
+      var index = Math.round(ratio * (total - 1));
+      $progress.attr("aria-valuenow", index + 1);
       $bar.css("left", (ratio * maxTravel).toFixed(2) + "%");
     }
 
-    function scrollToCard(index) {
-      var gridEl = $grid[0];
-      if (!gridEl) return;
-      var maxScroll = gridEl.scrollWidth - gridEl.clientWidth;
-      if (maxScroll <= 2) return;
-      var ratio = total > 1 ? index / (total - 1) : 0;
-      $grid.stop(true).animate(
-        { scrollLeft: Math.round(ratio * maxScroll) },
-        reduceMotion ? 0 : 350,
-      );
+    function animateScrollTo(target, duration) {
+      var maxScroll = getMaxScroll();
+      var clamped = Math.max(0, Math.min(maxScroll, Math.round(target)));
+      $grid.stop(true);
+      if (reduceMotion === true || duration === 0) {
+        gridEl.scrollLeft = clamped;
+        syncProgress();
+        return;
+      }
+      $grid.animate({ scrollLeft: clamped }, duration, "swing", syncProgress);
     }
 
-    $document.on("mouseenter focusin", ".service-home__card", function () {
-      setActiveCard($(this).index());
+    function seekByClientX(clientX, animate) {
+      var rect = $progress[0].getBoundingClientRect();
+      if (!rect.width) return;
+      var ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      var target = ratio * getMaxScroll();
+      if (animate === true) {
+        animateScrollTo(target, 350);
+      } else {
+        $grid.stop(true);
+        gridEl.scrollLeft = Math.round(target);
+        syncProgress();
+      }
+    }
+
+    function stopAutoSlide() {
+      if (autoTimer !== null) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      if (
+        reduceMotion === true ||
+        isHovered === true ||
+        isFocused === true ||
+        isGridDragging === true ||
+        isBarDragging === true ||
+        document.hidden === true
+      ) {
+        return;
+      }
+      if (getMaxScroll() <= 2) return;
+      autoTimer = setInterval(function () {
+        var maxScroll = getMaxScroll();
+        if (maxScroll <= 2) return;
+        if (gridEl.scrollLeft >= maxScroll - 4) {
+          animateScrollTo(0, slideDuration);
+        } else {
+          animateScrollTo(gridEl.scrollLeft + getCardStep(), slideDuration);
+        }
+      }, autoDelay);
+    }
+
+    $document.on(
+      "mouseenter",
+      ".service-home__grid, .service-home__progress",
+      function () {
+        isHovered = true;
+        stopAutoSlide();
+      },
+    );
+
+    $document.on(
+      "mouseleave",
+      ".service-home__grid, .service-home__progress",
+      function () {
+        isHovered = false;
+        startAutoSlide();
+      },
+    );
+
+    $document.on("focusin", ".service-home", function () {
+      isFocused = true;
+      stopAutoSlide();
     });
 
-    $document.on("click", ".service-home__progress", function (e) {
-      var rect = this.getBoundingClientRect();
-      if (!rect.width) return;
-      var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      var index = Math.round(ratio * (total - 1));
-      setActiveCard(index);
-      scrollToCard(index);
+    $document.on("focusout", ".service-home", function () {
+      var sectionEl = $section[0];
+      setTimeout(function () {
+        if (!sectionEl.contains(document.activeElement)) {
+          isFocused = false;
+          startAutoSlide();
+        }
+      }, 0);
+    });
+
+    $document.on("mousedown", ".service-home__grid", function (e) {
+      if (e.which !== 1) return;
+      $grid.stop(true);
+      isGridDragging = true;
+      hasGridDragged = false;
+      startX = e.clientX;
+      startScrollLeft = gridEl.scrollLeft;
+      $grid.addClass("is-dragging");
+      stopAutoSlide();
+    });
+
+    $document.on("mousemove.serviceHome", function (e) {
+      if (isGridDragging === true) {
+        var delta = e.clientX - startX;
+        if (Math.abs(delta) > 5) {
+          hasGridDragged = true;
+        }
+        gridEl.scrollLeft = startScrollLeft - delta;
+        syncProgress();
+      } else if (isBarDragging === true) {
+        if (Math.abs(e.clientX - barStartX) > 3) {
+          barDidDrag = true;
+        }
+        if (barDidDrag === true) {
+          seekByClientX(e.clientX, false);
+        }
+      }
+    });
+
+    $document.on("mouseup.serviceHome", function (e) {
+      if (isGridDragging === true) {
+        isGridDragging = false;
+        $grid.removeClass("is-dragging");
+        startAutoSlide();
+      }
+      if (isBarDragging === true) {
+        var shouldAnimateClick = barDidDrag === false;
+        isBarDragging = false;
+        barDidDrag = false;
+        $progress.removeClass("is-dragging");
+        if (shouldAnimateClick === true) {
+          seekByClientX(e.clientX, true);
+        }
+        startAutoSlide();
+      }
+    });
+
+    $document.on("click", ".service-home__grid a", function (e) {
+      if (hasGridDragged === true) {
+        e.preventDefault();
+        hasGridDragged = false;
+      }
+    });
+
+    $document.on("dragstart", ".service-home__grid", function (e) {
+      e.preventDefault();
+    });
+
+    $document.on("mousedown", ".service-home__progress", function (e) {
+      if (e.which !== 1) return;
+      e.preventDefault();
+      isBarDragging = true;
+      barDidDrag = false;
+      barStartX = e.clientX;
+      $progress.addClass("is-dragging");
+      stopAutoSlide();
+    });
+
+    $document.on("touchstart", ".service-home__progress", function (e) {
+      var touches = e.originalEvent.touches;
+      if (!touches || !touches.length) return;
+      isBarDragging = true;
+      $progress.addClass("is-dragging");
+      stopAutoSlide();
+      seekByClientX(touches[0].clientX, false);
+    });
+
+    $document.on("touchmove", ".service-home__progress", function (e) {
+      if (isBarDragging !== true) return;
+      var touches = e.originalEvent.touches;
+      if (!touches || !touches.length) return;
+      e.preventDefault();
+      seekByClientX(touches[0].clientX, false);
+    });
+
+    $document.on("touchend touchcancel", ".service-home__progress", function () {
+      if (isBarDragging !== true) return;
+      isBarDragging = false;
+      $progress.removeClass("is-dragging");
+      startAutoSlide();
     });
 
     $document.on("keydown", ".service-home__progress", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      var current = $cards.filter(".service-home__card--active").index();
-      var next =
-        e.key === "ArrowRight"
-          ? Math.min(total - 1, current + 1)
-          : Math.max(0, current - 1);
-      setActiveCard(next);
-      scrollToCard(next);
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        animateScrollTo(gridEl.scrollLeft + getCardStep(), 350);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        animateScrollTo(gridEl.scrollLeft - getCardStep(), 350);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        animateScrollTo(0, 350);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        animateScrollTo(getMaxScroll(), 350);
+      }
     });
 
     $grid.on("scroll", function () {
-      if (scrollPending) return;
+      if (scrollPending === true) return;
       scrollPending = true;
       requestAnimationFrame(function () {
-        var gridEl = $grid[0];
-        var maxScroll = gridEl.scrollWidth - gridEl.clientWidth;
-        if (maxScroll > 2) {
-          var ratio = Math.max(0, Math.min(1, gridEl.scrollLeft / maxScroll));
-          var index = Math.round(ratio * (total - 1));
-          $cards
-            .removeClass("service-home__card--active")
-            .eq(index)
-            .addClass("service-home__card--active");
-          $progress.attr("aria-valuenow", index + 1);
-          $bar.css("left", (ratio * maxTravel).toFixed(2) + "%");
-        }
+        syncProgress();
         scrollPending = false;
       });
     });
+
+    $window.on("resize.serviceHome", function () {
+      syncProgress();
+      startAutoSlide();
+    });
+
+    $document.on("visibilitychange.serviceHome", function () {
+      if (document.hidden === true) {
+        stopAutoSlide();
+      } else {
+        startAutoSlide();
+      }
+    });
+
+    syncProgress();
+    startAutoSlide();
   }
 
   /*--------------------------------------------------------------
