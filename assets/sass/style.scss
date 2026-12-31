@@ -27,74 +27,74 @@
 
 // @use "abstracts" as *;
 
-@use "base/typography"; 
-@use "base/general"; 
-@use "base/spacing"; 
+@use "base/typography"; //2
+@use "base/general"; //3
+@use "base/spacing"; //4
 
-@use "components/preloader-content"; 
-@use "components/buttons";
-@use "components/section-heading"; 
-@use "components/map"; 
-@use "components/scrollup"; 
-@use "components/video-modal"; 
-@use "components/common-banner"; 
-@use "components/sidebar"; 
-@use "components/header"; 
-@use "components/nav-sidebar"; 
-@use "components/footer";
+@use "components/preloader-content"; //5
+@use "components/buttons"; //6
+@use "components/section-heading"; //7
+@use "components/map"; //8
+@use "components/scrollup"; //9
+@use "components/video-modal"; //10
+@use "components/common-banner"; //11
+@use "components/sidebar"; //12
+@use "components/header"; //13
+@use "components/nav-sidebar"; //14
+@use "components/footer"; //15
 
-@use "layout/hero";
-@use "layout/hero-residential";
-@use "layout/hero-commercial";
-@use "layout/hero-emergency";
-@use "layout/hero-solar";
-@use "layout/about-home"; 
-@use "layout/about-residential";
-@use "layout/about-commercial";
-@use "layout/about-emergency";
-@use "layout/about-solar";
-@use "layout/service-home";
-@use "layout/service-residential";
-@use "layout/service-commercial";
-@use "layout/service-emergency";
-@use "layout/service-solar";
-@use "layout/service-details";
-@use "layout/award-commercial";
-@use "layout/working-process";
-@use "layout/project-commercial";
-@use "layout/project-details";
-@use "layout/faq-commercial";
-@use "layout/blog-commercial";
-@use "layout/how-it-works";
-@use "layout/electrical-issue";
-@use "layout/testimonial";
-@use "layout/project-residential";
-@use "layout/team-residential";
-@use "layout/blog-residential";
-@use "layout/choose-us-home";
-@use "layout/choose-us-emergency";
-@use "layout/professional-and-clean-home";
-@use "layout/pricing-home";
-@use "layout/pricing-emergency";
-@use "layout/pricing-solar";
-@use "layout/team-home";
-@use "layout/team-emergency";
-@use "layout/team-solar";
-@use "layout/team-details";
-@use "layout/portfolio-emergency";
-@use "layout/blog-emergency";
-@use "layout/faq-home";
-@use "layout/faq-page";
-@use "layout/contact-us-home";
-@use "layout/contact-solar";
-@use "layout/contact-page";
-@use "layout/testimonial-home";
-@use "layout/testimonial-solar";
-@use "layout/blog-home";
-@use "layout/blog-solar";
-@use "layout/blog-page";
-@use "layout/blog-standard";
-@use "layout/blog-details";
-@use "layout/error-page";
+@use "layout/hero"; //16
+@use "layout/hero-residential"; //17
+@use "layout/hero-commercial"; //18
+@use "layout/hero-emergency"; //19
+@use "layout/hero-solar"; //20
+@use "layout/about-home";  //21
+@use "layout/about-residential"; //22
+@use "layout/about-commercial"; //23
+@use "layout/about-emergency"; //24
+@use "layout/about-solar"; //25
+@use "layout/service-home"; //26
+@use "layout/service-residential"; //27
+@use "layout/service-commercial"; //28
+@use "layout/service-emergency"; //29
+@use "layout/service-solar"; //30
+@use "layout/service-details"; //31
+@use "layout/award-commercial"; //32
+@use "layout/working-process"; //33
+@use "layout/project-commercial"; //34
+@use "layout/project-details"; //35
+@use "layout/faq-commercial"; //36
+@use "layout/blog-commercial"; //37
+@use "layout/how-it-works"; //38
+@use "layout/electrical-issue"; //39
+@use "layout/testimonial"; //40
+@use "layout/project-residential"; //41
+@use "layout/team-residential"; //42
+@use "layout/blog-residential"; //43
+@use "layout/choose-us-home"; //44
+@use "layout/choose-us-emergency"; //45
+@use "layout/professional-and-clean-home"; //46
+@use "layout/pricing-home"; //47
+@use "layout/pricing-emergency"; //48
+@use "layout/pricing-solar"; //49
+@use "layout/team-home"; //50
+@use "layout/team-emergency"; //51
+@use "layout/team-solar"; //52
+@use "layout/team-details"; //53
+@use "layout/portfolio-emergency"; //54
+@use "layout/blog-emergency"; //55
+@use "layout/faq-home"; //56
+@use "layout/faq-page"; //57
+@use "layout/contact-us-home"; //58
+@use "layout/contact-solar"; //59
+@use "layout/contact-page"; //60
+@use "layout/testimonial-home"; //61
+@use "layout/testimonial-solar"; //62
+@use "layout/blog-home"; //63
+@use "layout/blog-solar"; //64
+@use "layout/blog-page"; //65
+@use "layout/blog-standard"; //66
+@use "layout/blog-details"; //67
+@use "layout/error-page"; //68
 
 
